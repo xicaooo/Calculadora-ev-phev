@@ -1146,16 +1146,6 @@
             font-weight: 500;
         }
         
-        .mobile-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 2rem;
-            cursor: pointer;
-        }
         /* Responsive Styles */
         
         @media (max-width: 968px) {
@@ -1180,9 +1170,7 @@
                 grid-template-columns: 1fr;
                 text-align: left;
             }
-            .nav-links {
-                display: none;
-            }
+
             .feature-layout {
                 grid-template-columns: 1fr;
             }
@@ -1244,8 +1232,26 @@
         .feature-tab,.section-title,.price,.hero-text,.logo span,.phone-card-title{overflow-wrap:anywhere;min-width:0}
         .nav-container{gap:10px}
         .nav-links{gap:1rem}
-        @media(max-width:1150px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:block}}
-        @media(max-width:700px){nav .logo span{display:none}#preferences select{font-size:16px}.nav-container{padding-inline:0}}
+        .logo-icon, .store-btn img { border-radius:10px }
+        @media(max-width:1150px){
+            nav { padding:12px 16px }
+            .nav-links li:not(.calculator-item), .nav-cta { display:none }
+            .nav-links .calculator-link {
+                display:inline-flex; align-items:center; justify-content:center;
+                min-height:44px; padding:8px 20px; border-radius:24px;
+                background:#4ade80; color:#08271b; font-size:16px; font-weight:700;
+            }
+            .nav-links .calculator-link:hover { background:#86efac; color:#08271b }
+            .mobile-menu-btn { display:block; width:44px; height:44px; flex:none }
+            .mobile-nav { overflow-y:auto; gap:1.4rem; padding:6rem 1.5rem 2rem }
+        }
+        @media(max-width:800px){
+            nav .logo span { display:none }
+            #preferences select { font-size:16px; max-width:48%; min-height:44px }
+            .nav-container { padding-inline:0 }
+            .nav-links { flex:1; justify-content:center }
+            .nav-links .calculator-link { width:100%; max-width:230px }
+        }
     </style>
 </head>
 
@@ -1253,28 +1259,26 @@
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <a href="#" class="logo">
-                <img class="logo-icon" src="calc/evphev-180.png" width="40" height="40" alt="">
+            <a href="#" class="logo" aria-label="Calculadora EV PHEV">
+                <img class="logo-icon" src="calc/evphev-180.png" width="36" height="36" alt="">
                 <span>Calculadora EV PHEV</span>
             </a>
             <div id="preferences"></div>
             <ul class="nav-links">
                 <li><a href="#funcionalidades">Funcionalidades</a></li>
                 <li><a href="#economia">Economia</a></li>
-                <li><a href="calc/" class="calculator-link">Calculadora</a></li>
+                <li class="calculator-item"><a href="calc/" class="calculator-link">Calculadora</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
             <a href="#download" class="nav-cta">Baixar App</a>
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav" onclick="toggleMobileMenu()">☰</button>
         </div>
     </nav>
 
     <!-- Mobile Navigation -->
     <div class="mobile-nav" id="mobileNav">
-        <button class="mobile-close" onclick="toggleMobileMenu()">✕</button>
         <a href="#funcionalidades" onclick="toggleMobileMenu()">Funcionalidades</a>
         <a href="#economia" onclick="toggleMobileMenu()">Economia</a>
-        <a href="calc/" class="calculator-link" onclick="toggleMobileMenu()">Calculadora</a>
         <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
         <a href="#download" onclick="toggleMobileMenu()">Baixar App</a>
     </div>
@@ -1660,7 +1664,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <img class="logo-icon" src="calc/evphev-180.png" width="40" height="40" alt="">
+                        <img class="logo-icon" src="calc/evphev-180.png" width="36" height="36" alt="">
                         <span>Calculadora EV PHEV</span>
                     </a>
                     <p>Calculadora completa para carros elétricos e híbridos plug-in. Economize tempo e dinheiro com cálculos precisos.</p>
@@ -1781,12 +1785,29 @@
             });
         }
 
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const mobileNav = document.getElementById('mobileNav');
-            mobileNav.classList.toggle('active');
-            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        const mobileNav = document.getElementById('mobileNav');
+        const menuButton = document.querySelector('.mobile-menu-btn');
+        function toggleMobileMenu(open = !mobileNav.classList.contains('active')) {
+            mobileNav.classList.toggle('active', open);
+            menuButton.setAttribute('aria-expanded', String(open));
+            menuButton.textContent = open ? '✕' : '☰';
+            document.body.style.overflow = open ? 'hidden' : '';
         }
+        const compactHeader = matchMedia('(max-width:800px)');
+        function placePreferences() {
+            const preferences = document.getElementById('preferences');
+            if (compactHeader.matches) mobileNav.prepend(preferences);
+            else document.querySelector('.nav-links').before(preferences);
+        }
+        placePreferences();
+        compactHeader.addEventListener('change', placePreferences);
+        matchMedia('(max-width:1150px)').addEventListener('change', () => toggleMobileMenu(false));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mobileNav.classList.contains('active')) {
+                toggleMobileMenu(false);
+                menuButton.focus();
+            }
+        });
 
         // FAQ Accordion
         function toggleFaq(button) {
