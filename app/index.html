@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Calculadora EV & Híbridos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header><a href="../"><img src="icon-180.png" width="36" height="36" alt="">Calculadora EV &amp; Híbridos</a>
+<button id="install">Instalar</button></header>
+<main>
+<section class="vehicle">
+<img id="photo" alt="">
+<div><label for="car">Meu veículo</label><select id="car"></select>
+<span id="spec"></span></div>
+</section>
+<nav aria-label="Calculadoras"></nav>
+<div class="layout">
+<form novalidate>
+<h1></h1>
+<div id="fields" class="grid"></div>
+<details><summary>Configurar veículo e tarifas</summary><div id="options" class="grid"></div></details>
+<button class="primary">Ver resultado</button>
+</form>
+<section id="result" tabindex="-1" aria-live="polite"></section>
+</div>
+<aside hidden><small>Publicidade</small><a rel="sponsored noopener noreferrer" target="_blank"><img alt=""></a></aside>
+<footer>Valores estimados. Ajuste os dados ao seu veículo e à sua tarifa.<br>
+<button id="reset">Restaurar exemplos</button> · <a href="../privacidade.html">Privacidade</a>
+<p id="status"></p></footer>
+</main>
+<dialog><h2>Instalar a calculadora</h2>
+<p>No iPhone, abra esta página no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”. Se aparecer a opção “Abrir como App da Web”, deixe-a ativada e toque em Adicionar.</p>
+<p>No Android ou computador, procure “Instalar aplicativo” ou “Adicionar à tela inicial” no menu do navegador.</p>
+<form method="dialog"><button class="primary">Entendi</button></form></dialog>
+</body></html>

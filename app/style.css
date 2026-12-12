@@ -1,0 +1,71 @@
+@font-face{font-family:DM;src:url(dm.ttf)}
+@font-face{font-family:Outfit;src:url(outfit.ttf)}
+:root{color-scheme:dark;--bg:#0f172a;--panel:#192438;--line:#34435a;--text:#f5f8ff;--muted:#b1bfd3;--green:#48df90;--tint:#123c36}
+@media(prefers-color-scheme:light){
+:root{color-scheme:light;--bg:#f3f6fa;--panel:white;--line:#d6deea;--text:#0f172a;--muted:#506078;--green:#087745;--tint:#dbf8e9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px DM,sans-serif}
+header,main{width:min(980px,92%);margin:auto}
+header,header a,.vehicle,nav,button,.row,.check{display:flex;align-items:center;gap:10px}
+header{padding:22px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+header a,h1,h2,strong,select,.primary{font:normal 22px Outfit,sans-serif}
+header a{font-size:19px;text-decoration:none}
+header img{border-radius:10px}
+button,select,input{font:inherit;color:inherit;background:transparent;cursor:pointer;border:0;min-width:0}
+a{color:inherit}
+button{justify-content:center;border-radius:12px;padding:12px;color:var(--muted)}
+button:hover,summary:hover{color:var(--green)}
+#install{color:var(--green);border:1px solid var(--line);padding:9px 16px}
+.vehicle{gap:26px;padding:14px 0}
+.vehicle div{min-width:0}
+#photo{width:min(30%,218px);object-fit:contain;aspect-ratio:1.7}
+label,small,#spec,footer,.row,.check{color:var(--muted);font-size:14px}
+select{display:block;max-width:100%;font:26px Outfit,sans-serif;margin:4px 0}
+option{background:var(--panel)}
+nav{gap:5px;margin-bottom:20px;flex-wrap:wrap}
+nav button{flex:1;white-space:nowrap;font-size:15px;border:1px solid var(--line)}
+nav button[aria-pressed=true]{background:var(--tint);border-color:var(--green);color:var(--green)}
+svg{width:20px;height:20px;flex-shrink:0}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:20px}
+.layout>*,dialog{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0}
+h1,h2{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:flex;flex-direction:column;justify-content:end;gap:7px}
+input:not([type=checkbox]){width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--bg);font:18px DM;color:var(--text);cursor:text}
+input:invalid{border-color:#ed6767}
+.check{grid-column:1/-1;flex-direction:row;justify-content:start;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:#22c55e}
+details{margin:22px 0;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;color:var(--muted);font-size:15px}
+details .grid{margin-top:16px}
+.primary{background:#36dc83;color:#07291b!important;width:100%;font-size:17px}
+.primary:hover{filter:brightness(1.08)}
+#result{scroll-margin:15px;outline:0}
+strong{display:block;font-size:clamp(32px,5vw,46px);margin:5px 0 18px;overflow-wrap:anywhere}
+.row{justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}
+.row b{color:var(--text);text-align:right;overflow-wrap:anywhere}
+.row:last-child{padding-bottom:0}
+.row.positive b,.positive{color:var(--green)}
+.track{background:var(--line);height:10px;border-radius:8px;margin:0 0 12px;overflow:hidden}
+.track div{background:var(--green);height:100%}
+aside,footer{text-align:center;margin:28px auto;line-height:1.7}
+aside img{display:block;max-width:100%;max-height:110px;margin:6px auto}
+footer button{display:inline;padding:4px;text-decoration:underline}
+dialog{max-width:min(92%,430px);line-height:1.6;color:inherit}
+dialog::backdrop{background:#0009}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr;gap:14px}
+header{padding:14px 0}header a{font-size:16px}
+#install{font-size:14px;padding:8px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+nav button{padding:10px 3px;font-size:14px;gap:7px}
+.vehicle{gap:10px;padding:16px 0}
+#photo{width:36%}select{font-size:20px}
+#spec{font-size:12px}
+.layout>*{padding:18px;border-radius:17px}
+.grid{gap:12px}label{font-size:13px}h1{font-size:20px;margin-bottom:15px}
+}
+@media(display-mode:standalone){#install{display:none}}
+aside:has(ins[data-ad-status="unfilled"]){display:none}
+#spec{display:block}
+.vehicle div{flex:1}

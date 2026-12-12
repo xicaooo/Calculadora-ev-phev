@@ -1,0 +1,15 @@
+// Standalone local review copy. Publish app/ and the landing page only.
+const fs=require('node:fs')
+process.chdir(__dirname+'/../app')
+const read=f=>fs.readFileSync(f,'utf8')
+const url=(f,mime)=>'data:'+mime+';base64,'+fs.readFileSync(f).toString('base64')
+const photos=Object.fromEntries(fs.readdirSync('cars').map(f=>[f,url('cars/'+f,'image/webp')]))
+const css=read('style.css').replace(/url\((\w+\.ttf)\)/g,(_,f)=>'url('+url(f,'font/ttf')+')')
+const js=['data','engine','solar','sponsor','main'].map(f=>read(f+'.js')).join('\n')
+ .replace(/^import .*$/gm,'').replace(/^export /gm,'')
+ .replace("'cars/'+c.image",'photos[c.image]').split("if('serviceWorker' in navigator)")[0]
+const html=read('index.html').replace(/<link[^>]+>/g,'').replace(/<script.*<\/script>/,'<style>'+css+'</style>')
+ .replace('icon-180.png',url('icon-180.png','image/png')).replace('href="../"','href="index.html"')
+ .replace('../privacidade.html','privacidade.html').replace('id="install"','id="install" style="display:none"')
+ .replace('</body>',()=>'<script type="module">const photos='+JSON.stringify(photos)+';\n'+js+'</script></body>')
+fs.writeFileSync('../previa-local.html',html)

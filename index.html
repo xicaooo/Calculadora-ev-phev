@@ -676,10 +676,6 @@
             border-radius: 24px;
             overflow: hidden;
             background: var(--dark-card);
-            aspect-ratio: 9/19;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             transition: transform 0.3s ease;
             box-shadow: var(--card-shadow);
         }
@@ -691,18 +687,12 @@
         
         .screenshot-item img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
+            height: auto;
+            display: block;
         }
-        
+
         .screenshot-label {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 60%, transparent 100%);
-            padding: 2rem 1rem 1rem;
+            padding: 1rem .25rem;
             text-align: center;
         }
         
@@ -1442,14 +1432,14 @@
                             <line x1="12" y1="15" x2="12" y2="3"/>
                         </svg> Baixar Grátis
                     </a>
-                    <a href="#calculadora" class="btn btn-secondary">
-                        Experimentar Agora
+                    <a href="app/" class="btn btn-secondary">
+                        Usar no navegador
                     </a>
                 </div>
                 <ul class="hero-metrics">
                     <li>
                         <strong>6 modos de cálculo</strong>
-                        <span>Viagem, Recarga, Carregamento, Economia, Autonomia e Híbrido</span>
+                        <span>Por bateria, Por tempo, Viagem, Mensal, Autonomia e Solar</span>
                     </li>
                     <li>
                         <strong>Multi-idioma</strong>
@@ -1553,25 +1543,25 @@
         <div class="screenshots-container">
             <div class="section-header reveal">
                 <span class="section-label">Interface</span>
-                <h2 class="section-title">Design intuitivo e moderno</h2>
-                <p class="section-subtitle">Uma interface pensada para facilitar seus cálculos do dia a dia.</p>
+                <h2 class="section-title">Veja o app por dentro</h2>
+                <p class="section-subtitle">Telas do aplicativo para celular nos temas claro e escuro. A versão web tem uma interface própria.</p>
             </div>
             <div class="screenshots-grid reveal">
                 <div class="screenshot-item">
-                    <img src="1000194601.jpg" alt="Tela de Análise de Viagem" loading="lazy">
-                    <div class="screenshot-label"><span>Análise de Viagem</span></div>
+                    <img src="telas/bateria.webp" width="774" height="1678" alt="BYD Dolphin com carga inicial de 25% e meta de 100%" loading="lazy">
+                    <div class="screenshot-label"><span>Recarga por bateria</span></div>
                 </div>
                 <div class="screenshot-item">
-                    <img src="1000194604.jpg" alt="Resultados e Comparação" loading="lazy">
-                    <div class="screenshot-label"><span>Resultados e Economia</span></div>
+                    <img src="telas/autonomia.webp" width="774" height="1678" alt="Cálculo de autonomia com 15 kWh usados em 100 km" loading="lazy">
+                    <div class="screenshot-label"><span>Autonomia</span></div>
                 </div>
                 <div class="screenshot-item">
-                    <img src="1000194348.jpg" alt="Seleção de Veículo" loading="lazy">
-                    <div class="screenshot-label"><span>Seleção de Veículo</span></div>
+                    <img src="telas/solar.webp" width="774" height="1678" alt="Simulador solar para 1.000 km mensais no modo escuro" loading="lazy">
+                    <div class="screenshot-label"><span>Recarga solar</span></div>
                 </div>
                 <div class="screenshot-item">
-                    <img src="1000194352.jpg" alt="Projeção de Economia" loading="lazy">
-                    <div class="screenshot-label"><span>Projeção de Economia</span></div>
+                    <img src="telas/viagem.webp" width="774" height="1678" alt="Comparação com gasolina para uma viagem de 150 km" loading="lazy">
+                    <div class="screenshot-label"><span>Custo da viagem</span></div>
                 </div>
             </div>
         </div>
@@ -1733,6 +1723,10 @@
                 <p class="section-subtitle">Disponível gratuitamente para Android e para iOS.</p>
             </div>
             <div class="download-buttons reveal">
+                <a href="app/" class="store-btn">
+                    <img src="app/icon-180.png" width="36" height="36" alt="">
+                    <div class="store-info"><span>iPhone e computador</span><strong>Abrir app web</strong></div>
+                </a>
                 <a href="https://play.google.com/store/apps/details?id=com.calculadoraeletrico.app" class="store-btn">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                         <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
