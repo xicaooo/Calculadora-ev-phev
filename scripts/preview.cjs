@@ -9,7 +9,7 @@ const js=['locales','i18n','data','engine','solar','sponsor','main'].map(f=>read
  .replace(/^import .*$/gm,'').replace(/^export /gm,'')
  .replace("'cars/'+c.image",'photos[c.image]').split("if('serviceWorker' in navigator)")[0]
 const html=read('index.html').replace(/<link[^>]+>/g,'').replace(/<script defer.*<\/script>/,'').replace(/<script.*<\/script>/,'<style>'+css+'</style>')
- .replace('icon-180.png',url('icon-180.png','image/png')).replace('href="../"','href="index.html"')
+ .replaceAll('evphev-180.png',url('evphev-180.png','image/png')).replace('href="../"','href="index.html"')
  .replace('../privacidade.html','privacidade.html').replace('id="install"','id="install" style="display:none"')
  .replace('</body>',()=>'<script type="module">const photos='+JSON.stringify(photos)+';\n'+js+'</script></body>')
 fs.writeFileSync('../previa-local.html',html)

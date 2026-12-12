@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="48x48" href="calc/evphev-48.png">
+    <link rel="apple-touch-icon" href="calc/evphev-180.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Calculadora EV PHEV grátis para comparar carro elétrico, híbrido plug-in e gasolina. Simule custo por km, recarga, IPVA, wallbox e economia mensal.">
     <meta name="keywords" content="calculadora carro elétrico, calculadora EV PHEV, carro elétrico vale a pena, BYD Dolphin consumo, BYD Song Plus economia, PHEV flex, quanto custa carregar carro elétrico, wallbox apartamento, IPVA carro elétrico, híbrido plug-in consumo, custo por km elétrico">
@@ -119,15 +121,7 @@
             text-decoration: none;
         }
         
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--accent-gradient);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .phone-app-title::before { content: ""; display: inline-block; width: 24px; height: 24px; vertical-align: middle; margin-right: 6px; background: url("calc/evphev-48.png") center/contain no-repeat; }
         
         .nav-links {
             display: flex;
@@ -1260,11 +1254,7 @@
     <nav>
         <div class="nav-container">
             <a href="#" class="logo">
-                <div class="logo-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                    </svg>
-                </div>
+                <img class="logo-icon" src="calc/evphev-180.png" width="40" height="40" alt="">
                 <span>Calculadora EV PHEV</span>
             </a>
             <div id="preferences"></div>
@@ -1323,7 +1313,7 @@
                     <div class="phone-frame">
                         <div class="phone-screen">
                             <div class="phone-notch"></div>
-                            <div class="phone-app-title">⚡ Calculadora EV PHEV</div>
+                            <div class="phone-app-title">Calculadora EV PHEV</div>
                             <div class="phone-tabs">
                                 <div class="phone-tab active">Viagem</div>
                                 <div class="phone-tab">Recarga</div>
@@ -1513,7 +1503,7 @@
             </div>
             <div class="download-buttons reveal">
                 <a href="calc/" class="store-btn">
-                    <img src="calc/icon-180.png" width="36" height="36" alt="">
+                    <img src="calc/evphev-180.png" width="36" height="36" alt="">
                     <div class="store-info"><span>Celular e computador</span><strong>Abrir app web</strong></div>
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.calculadoraeletrico.app" class="store-btn">
@@ -1670,11 +1660,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <div class="logo-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                            </svg>
-                        </div>
+                        <img class="logo-icon" src="calc/evphev-180.png" width="40" height="40" alt="">
                         <span>Calculadora EV PHEV</span>
                     </a>
                     <p>Calculadora completa para carros elétricos e híbridos plug-in. Economize tempo e dinheiro com cálculos precisos.</p>
