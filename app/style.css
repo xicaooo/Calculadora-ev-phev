@@ -100,3 +100,9 @@ details{margin-bottom:0}
 .shortcuts{display:flex;flex-wrap:wrap;gap:6px}
 .shortcuts button{flex:auto;padding:10px 6px;font-size:14px;color:var(--green);background:var(--tint);border:1px solid transparent}
 .shortcuts button:hover{border-color:currentColor}
+#preferences{display:flex;gap:8px;justify-content:flex-end;padding-top:12px;flex-wrap:wrap}
+#preferences select{font:14px DM;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin:0}
+nav button{white-space:normal;overflow-wrap:anywhere;min-width:0;flex-basis:125px}
+label,.row,h1,strong,header a,summary,#live{overflow-wrap:anywhere}
+#live b{min-width:35%}
+@media(max-width:760px){nav button{flex-basis:auto}#preferences select{font-size:16px;padding:6px}}

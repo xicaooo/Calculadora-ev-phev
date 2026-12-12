@@ -1,4 +1,4 @@
-importScripts('./assets.js?v=e1369ce39800d104')
+importScripts('./assets.js?v=90c74281f81decda')
 const prefix='ev-web-'+self.registration.scope
 const key=prefix+version
 self.addEventListener('install',e=>e.waitUntil((async()=>{

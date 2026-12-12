@@ -1382,6 +1382,14 @@
                 justify-content: center;
             }
         }
+        #preferences{display:flex;gap:5px}
+        #preferences select{font:inherit;color:white;background:#162235;border:1px solid #43506a;border-radius:9px;padding:7px;max-width:112px}
+        .faq-item.active .faq-answer{max-height:900px}
+        .feature-tab,.section-title,.price,.hero-text,.logo span,.phone-card-title,.result-value{overflow-wrap:anywhere;min-width:0}
+        .nav-container{gap:10px}
+        .nav-links{gap:1rem}
+        @media(max-width:1150px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:block}}
+        @media(max-width:700px){nav .logo span{display:none}#preferences select{font-size:16px}.nav-container{padding-inline:0}}
     </style>
 </head>
 
@@ -1397,6 +1405,7 @@
                 </div>
                 <span>Calculadora EV PHEV</span>
             </a>
+            <div id="preferences"></div>
             <ul class="nav-links">
                 <li><a href="#funcionalidades">Funcionalidades</a></li>
                 <li><a href="#economia">Economia</a></li>
@@ -2029,36 +2038,6 @@
             }
         }
 
-        // Calculator Function
-        function calculate() {
-            const distance = parseFloat(document.getElementById('distance').value) || 0;
-            const consumption = parseFloat(document.getElementById('consumption').value) || 0;
-            const kwhCost = parseFloat(document.getElementById('kwhCost').value) || 0;
-            const gasPrice = parseFloat(document.getElementById('gasPrice').value) || 0;
-            const gasConsumption = parseFloat(document.getElementById('gasConsumption').value) || 0;
-
-            // Calculate electric cost
-            const energyUsed = (distance / 100) * consumption;
-            const electricCost = energyUsed * kwhCost;
-
-            // Calculate gas cost
-            const litersUsed = distance / gasConsumption;
-            const gasCost = litersUsed * gasPrice;
-
-            // Calculate savings
-            const savings = gasCost - electricCost;
-            const percentage = gasCost > 0 ? ((savings / gasCost) * 100) : 0;
-
-            // Update results
-            document.getElementById('electricCost').textContent = `R$ ${electricCost.toFixed(2)}`;
-            document.getElementById('gasCost').textContent = `R$ ${gasCost.toFixed(2)}`;
-            document.getElementById('savings').textContent = `R$ ${savings.toFixed(2)}`;
-            document.getElementById('percentage').textContent = `${percentage.toFixed(0)}%`;
-
-            // Show results
-            document.getElementById('results').classList.add('show');
-        }
-
         // Scroll Reveal Animation
         function reveal() {
             const reveals = document.querySelectorAll('.reveal');
@@ -2085,7 +2064,7 @@
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
                     e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
+                    const target = this.hash ? document.querySelector(this.hash) : document.body;
                     if (target) {
                         target.scrollIntoView({
                             behavior: 'smooth',
@@ -2112,6 +2091,7 @@
         });
     </script>
 
+<script type="module" src="landing.js"></script>
 </body>
 
 </html>
