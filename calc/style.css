@@ -10,7 +10,7 @@ header,header a,.vehicle,nav,button,.row,.check{display:flex;align-items:center;
 header{padding:22px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
 header a,h1,h2,strong,select,.primary{font:normal 22px Outfit,sans-serif}
 header a{font-size:19px;text-decoration:none}
-header img{border-radius:10px}
+header img,#guide img[src="evphev-180.png"]{clip-path:circle(45%);transform:scale(1.1111)}
 button,select,input{font:inherit;color:inherit;background:transparent;cursor:pointer;border:0;min-width:0}
 a{color:inherit}
 button{justify-content:center;border-radius:12px;padding:12px;color:var(--muted)}

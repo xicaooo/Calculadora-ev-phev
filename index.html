@@ -1246,15 +1246,9 @@
         .nav-links{gap:1rem}
         @media(max-width:1150px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:block}}
         @media(max-width:700px){nav .logo span{display:none}#preferences select{font-size:16px}.nav-container{padding-inline:0}}
-        .logo-icon, .store-btn img { border-radius:10px }
-        @media (prefers-color-scheme: dark) and (max-width: 968px),
-               (prefers-color-scheme: dark) and (pointer: coarse) {
-            .hero-buttons .btn-primary {
-                background: #4ade80;
-                color: #08271b;
-                font-weight: 700;
-                box-shadow: 0 4px 20px rgba(74, 222, 128, 0.28);
-            }
+        .logo-icon, .store-btn img, .phone-app-title::before {
+            clip-path: circle(45%);
+            transform: scale(1.1111);
         }
     </style>
 </head>
