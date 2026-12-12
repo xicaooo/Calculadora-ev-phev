@@ -9,11 +9,12 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
+<script defer src="install.js"></script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
 <header><a href="../"><img src="icon-180.png" width="36" height="36" alt="">Calculadora EV &amp; Híbridos</a>
-<button id="install">Instalar</button></header>
+<a id="install" href="#instalar">Instalar</a></header>
 <main>
 <section class="vehicle">
 <img id="photo" alt="">
@@ -26,7 +27,7 @@
 <h1></h1>
 <div id="fields" class="grid"></div>
 <details><summary>Configurar veículo e tarifas</summary><div id="options" class="grid"></div></details>
-<button class="primary">Ver resultado</button>
+<div id="live" aria-hidden="true" hidden><span></span><b></b></div>
 </form>
 <section id="result" tabindex="-1" aria-live="polite"></section>
 </div>
@@ -35,8 +36,20 @@
 <button id="reset">Restaurar exemplos</button> · <a href="../privacidade.html">Privacidade</a>
 <p id="status"></p></footer>
 </main>
-<dialog><h2>Instalar a calculadora</h2>
-<p>No iPhone, abra esta página no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”. Se aparecer a opção “Abrir como App da Web”, deixe-a ativada e toque em Adicionar.</p>
-<p>No Android ou computador, procure “Instalar aplicativo” ou “Adicionar à tela inicial” no menu do navegador.</p>
-<form method="dialog"><button class="primary">Entendi</button></form></dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<img src="icon-180.png" width="48" height="48" alt="">
+<h2 id="guideTitle">Instalar a calculadora</h2>
+<div id="appleGuide" hidden>
+<p>Adicione a versão web para abrir a calculadora pelo ícone, mesmo sem internet após o primeiro carregamento.</p>
+<ol>
+<li>Abra esta página no <b>Safari</b>.</li>
+<li>Toque em <b>Compartilhar</b> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9H3V22H21V9H19M12 15V2M7 7L12 2L17 7"/></svg>. Se precisar, abra primeiro o menu <b>…</b>.</li>
+<li>Escolha <b>Adicionar à Tela de Início</b>. Se a opção estiver oculta, procure em <b>Editar Ações</b>.</li>
+<li>Se aparecer <b>Abrir como App da Web</b>, deixe ativado. Toque em <b>Adicionar</b>.</li>
+</ol>
+<a href="https://apps.apple.com/br/app/calculadora-ev-phev/id6757408193">Ver versão nativa na App Store</a>
+</div>
+<div id="desktopGuide"><p>No Chrome ou Edge, procure o ícone de instalação na barra de endereço ou a opção de instalar o aplicativo no menu do navegador.</p>
+<p>No Safari do Mac, escolha <b>Arquivo → Adicionar ao Dock</b>.</p></div>
+<form method="dialog"><button class="primary">Continuar na calculadora</button></form></dialog>
 </body></html>

@@ -103,6 +103,7 @@ function solarProjection(v){
  return {...projection,installed,generation}
 }
 function update(){
+ $('#live').hidden=true
  const inputs={...values,selectedCarId:car.value}
  for(const input of form.querySelectorAll('input')){
   if(!input.disabled&&!input.validity.valid){result.textContent=input.validationMessage;return}
@@ -118,7 +119,13 @@ function update(){
  function add(tag,text,cls=''){
   const el=document.createElement(tag);el.textContent=text;el.className=cls;result.append(el);return el
  }
- function hero(title,value){add('small',title);add('strong',value)}
+ function hero(title,value){
+  add('small',title)
+  add('strong',value)
+  $('#live span').textContent=title
+  $('#live b').textContent=value
+  $('#live').hidden=false
+ }
  function row(label,value,cls=''){
   const line=add('div',label,'row '+cls),b=document.createElement('b');b.textContent=value;line.append(b)
  }
@@ -168,13 +175,8 @@ function update(){
  }
 }
 form.oninput=update
-form.onsubmit=e=>{
- e.preventDefault()
- if($('#options :invalid'))$('details').open=true
- if(form.reportValidity()){update();result.focus();result.scrollIntoView({block:'nearest'})}
-}
+form.onsubmit=e=>e.preventDefault()
 render()
-$('#install').onclick=()=>$('dialog').showModal()
 if(sponsor && navigator.onLine){
  const img=$('aside img')
  img.onload=()=>{$('aside').hidden=false}

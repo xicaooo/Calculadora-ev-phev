@@ -69,3 +69,17 @@ nav button{padding:10px 3px;font-size:14px;gap:7px}
 aside:has(ins[data-ad-status="unfilled"]){display:none}
 #spec{display:block}
 .vehicle div{flex:1}
+#install{border-radius:12px;font:16px DM;text-decoration:none;white-space:nowrap}
+[hidden],#live{display:none!important}
+details{margin-bottom:0}
+#guide img{border-radius:12px;margin-bottom:12px}
+#guide ol{padding-left:22px}
+#guide li{margin:12px 0}
+#guide li::marker,#guide a{color:var(--green)}
+#guide svg{vertical-align:middle}
+#guide form{margin-top:20px}
+@media(max-width:760px){
+ #install{font-size:14px}
+ #live:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:10px;position:sticky;bottom:0;background:var(--panel);padding:14px 0 max(12px,env(safe-area-inset-bottom));margin:16px 0 -10px;border-top:1px solid var(--line);font-size:14px}
+ #live b{font:21px Outfit;color:var(--text);text-align:right;overflow-wrap:anywhere}
+}
