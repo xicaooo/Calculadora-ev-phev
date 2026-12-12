@@ -65,7 +65,7 @@ nav button{padding:10px 3px;font-size:14px;gap:7px}
 .layout>*{padding:18px;border-radius:17px}
 .grid{gap:12px}label{font-size:13px}h1{font-size:20px;margin-bottom:15px}
 }
-@media(display-mode:standalone){#install{display:none}}
+
 aside:has(ins[data-ad-status="unfilled"]){display:none}
 #spec{display:block}
 .vehicle div{flex:1}
@@ -83,3 +83,13 @@ details{margin-bottom:0}
  #live:not([hidden]){display:flex!important;align-items:center;justify-content:space-between;gap:10px;position:sticky;bottom:0;background:var(--panel);padding:14px 0 max(12px,env(safe-area-inset-bottom));margin:16px 0 -10px;border-top:1px solid var(--line);font-size:14px}
  #live b{font:21px Outfit;color:var(--text);text-align:right;overflow-wrap:anywhere}
 }
+
+#guide{max-height:90dvh;overflow:auto}
+.stores{display:flex;gap:10px}
+.stores a{flex:1;text-decoration:none;font:18px Outfit;text-align:center;padding:14px 4px;border:1px solid var(--line);border-radius:12px}
+.stores a:hover{background:var(--tint)}
+.stores small{display:block;font:14px DM;color:var(--text);margin-top:4px}
+.transfer{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:14px;color:var(--muted)}
+.transfer b{color:var(--text)}
+#guide .transfer img{margin:0;border-radius:6px}
+#guide summary{color:var(--text)}
