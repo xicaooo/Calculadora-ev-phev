@@ -1,6 +1,6 @@
-// Standalone local review copy. Publish app/ and the landing page only.
+// Standalone local review copy. Publish calc/ and the landing page only.
 const fs=require('node:fs')
-process.chdir(__dirname+'/../app')
+process.chdir(__dirname+'/../calc')
 const read=f=>fs.readFileSync(f,'utf8')
 const url=(f,mime)=>'data:'+mime+';base64,'+fs.readFileSync(f).toString('base64')
 const photos=Object.fromEntries(fs.readdirSync('cars').map(f=>[f,url('cars/'+f,'image/webp')]))

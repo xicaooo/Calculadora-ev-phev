@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Calculadora EV & Híbridos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="install.js"></script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header><a href="../"><img src="icon-180.png" width="36" height="36" alt="">Calculadora EV &amp; Híbridos</a>
+<a id="install" href="#instalar">Instalar</a></header>
+<main>
+<div id="preferences"></div>
+<section class="vehicle">
+<img id="photo" alt="">
+<div><label for="car">Meu veículo</label><select id="car"></select>
+<span id="spec"></span></div>
+</section>
+<nav aria-label="Calculadoras"></nav>
+<div class="layout">
+<form novalidate>
+<h1></h1>
+<div id="fields" class="grid"></div>
+<details><summary>Configurar veículo e tarifas</summary><div id="options" class="grid"></div></details>
+<div id="live" aria-hidden="true" hidden><span></span><b></b></div>
+</form>
+<section id="result" tabindex="-1" aria-live="polite"></section>
+</div>
+<aside hidden><small>Publicidade</small><a rel="sponsored noopener noreferrer" target="_blank"><img alt=""></a></aside>
+<footer>Valores estimados. Ajuste os dados ao seu veículo e à sua tarifa.<br>
+<button id="reset">Restaurar exemplos</button> · <a href="../privacidade.html">Privacidade</a>
+<p id="status"></p></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<img src="icon-180.png" width="48" height="48" alt="">
+<h2 id="guideTitle">Instalar a calculadora</h2>
+<div class="stores">
+<a href="https://apps.apple.com/br/app/calculadora-ev-phev/id6757408193" target="_blank" rel="noopener">App Store<small>iPhone</small></a>
+<a href="https://play.google.com/store/apps/details?id=com.calculadoraeletrico.app" target="_blank" rel="noopener">Google Play<small>Android</small></a>
+</div>
+<div class="transfer"><img src="qr.svg" width="112" height="112" alt="QR Code da calculadora web"><div><b>Abrir no celular</b><br>Leia o QR Code com a câmera para acessar a versão web.</div></div>
+<details><summary>Instalar a versão web no iPhone</summary>
+<p>Adicione a versão web para abrir a calculadora pelo ícone, mesmo sem internet após o primeiro carregamento.</p>
+<ol>
+<li>Abra esta página no <b>Safari</b>.</li>
+<li>Toque em <b>Compartilhar</b> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9H3V22H21V9H19M12 15V2M7 7L12 2L17 7"/></svg>. Se precisar, abra primeiro o menu <b>…</b>.</li>
+<li>Escolha <b>Adicionar à Tela de Início</b>. Se a opção estiver oculta, procure em <b>Editar Ações</b>.</li>
+<li>Se aparecer <b>Abrir como App da Web</b>, deixe ativado. Toque em <b>Adicionar</b>.</li>
+</ol>
+</details>
+<details><summary>Instalar a versão web no Android</summary>
+<p>No Chrome, abra o menu ⋮ e escolha <b>Adicionar à tela inicial</b>. Selecione <b>Instalar</b> ou crie um atalho.</p></details>
+<details><summary>Instalar no computador</summary><p>No Chrome ou Edge, procure o ícone de instalação na barra de endereço ou a opção de instalar o aplicativo no menu do navegador.</p>
+<p>No Safari do Mac, escolha <b>Arquivo → Adicionar ao Dock</b>.</p></details>
+<form method="dialog"><button class="primary">Continuar na calculadora</button></form></dialog>
+</body></html>

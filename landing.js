@@ -1,4 +1,4 @@
-import {selectors,L,examples,cash,lang,currency,locale} from './app/i18n.js'
+import {selectors,L,examples,cash,lang,currency,locale} from './calc/i18n.js'
 const one=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const text=(s,v)=>all(s).forEach((el,i)=>el.textContent=Array.isArray(v)?v[i]:v)

@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(process.argv[2] || '../calculadora-carro-eletrico-hibrido')
 const ts = require(path.join(root,'node_modules/typescript'))
-const out = path.resolve(__dirname,'../app')
+const out = path.resolve(__dirname,'../calc')
 function compile(file, module) {
   return ts.transpileModule(fs.readFileSync(path.join(root,'src',file+'.ts'),'utf8'),
     {compilerOptions:{module,target:ts.ScriptTarget.ES2020}}).outputText
