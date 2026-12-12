@@ -14,25 +14,6 @@ text('.savings .section-subtitle',L.estimate)
 text('.savings-card .price',[cash(ev),cash(gas)])
 text('.savings-card .details',['100 km · 15 kWh × '+cash(+examples.kwhCost),'100 km · '+examples.gasConsumption+' km/L · '+cash(+examples.gasPrice)+'/L'])
 text('.savings-result .amount',savings(ev,gas))
-for(const field of ['gasPrice','gasConsumption','kwhCost']){
- const el=one('#'+field)
- el.value=examples[field]
- el.placeholder=el.value
-}
-text('.input-unit',['km','kWh/100 km',currency+'/kWh',currency+'/L','km/L'])
-window.calculate=()=>{
- const inputs=all('.calculator-grid input')
- for(const input of inputs){
-  input.setCustomValidity(input.value===''||+input.value<0||(input.id==='gasConsumption'&&+input.value===0)?L.invalidInputs:'')
-  if(!input.reportValidity())return
- }
- const [km,kwh,price,fuel,eff]=inputs.map(el=>Number(el.value))
- const a=km*kwh*price/100,b=km*fuel/eff
- text('#electricCost',cash(a));text('#gasCost',cash(b));text('#savings',cash(b-a))
- text('#percentage',b?Math.round((b-a)/b*100)+'%':'—')
- one('#results').classList.add('show')
-}
-for(const input of all('.calculator-grid input'))input.step='any'
 function localize(){
  document.title=L.appTitle+' | '+L.tabSolar+' · '+L.tabAutonomy
  one('meta[name=description]').content=L.appSubtitle
@@ -51,11 +32,11 @@ function localize(){
  text('.logo span',L.appTitle)
  text('a[href="#funcionalidades"]',L.features)
  text('a[href="#economia"]',L.historySavings)
- text('a[href="#calculadora"]',L.tabCalculator)
+ text('.calculator-link',L.tabCalculator)
  text('a[href="#download"]',L.install)
  text('.hero-text h1',L.appTitle)
  text('.hero-text p,.footer-brand p',L.appSubtitle)
- text('.hero-buttons .btn-secondary',L.web)
+ text('.hero-buttons .btn-primary',L.web)
  text('.hero-metrics strong',[L.features,'11',L.theme,L.offline])
  text('.hero-metrics span',[names.join(' · '),'PT EN ES FR DE IT NL NO SV JA KO','☀ / ☾',L.free])
  text('.phone-app-title',L.appTitle)
@@ -85,10 +66,6 @@ function localize(){
  heading('.savings',L.historySavings,L.screenTitleTrip+' · 100 km',L.estimate)
  text('.savings-card h3',[L.shareCardElectric,L.shareCardGasoline])
  text('.savings-result h3',L.historySavings)
- heading('.calculator',L.tabCalculator,L.screenTitleTrip,L.tripModeDescription)
- text('.input-group label',[L.distance,L.metricConsumption,L.kwhCost,L.gasPrice,L.gasConsumption])
- text('.calculator-btn',L.calculate)
- text('.result-label',[L.shareCardElectric,L.shareCardGasoline,L.historySavings,'%'])
  heading('.seo-topics','EV / PHEV',L.features,L.estimate)
  text('.seo-topic-card h3',names);text('.seo-topic-card p',short)
  heading('.download',L.free,L.install,L.appTitle)

@@ -8,11 +8,11 @@
     <meta name="keywords" content="calculadora carro elétrico, calculadora EV PHEV, carro elétrico vale a pena, BYD Dolphin consumo, BYD Song Plus economia, PHEV flex, quanto custa carregar carro elétrico, wallbox apartamento, IPVA carro elétrico, híbrido plug-in consumo, custo por km elétrico">
     <meta name="author" content="Calculadora EV PHEV">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://xicaooo.github.io/Calculadora-ev-phev/">
+    <link rel="canonical" href="https://evphev.app/">
     <meta property="og:title" content="Calculadora EV PHEV — custo por km, recarga e economia real">
     <meta property="og:description" content="Simule se carro elétrico ou híbrido plug-in compensa no seu uso: energia, gasolina, IPVA, wallbox e economia mensal.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://xicaooo.github.io/Calculadora-ev-phev/">
+    <meta property="og:url" content="https://evphev.app/">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Calculadora EV PHEV">
     <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
             "https://play.google.com/store/apps/details?id=com.calculadoraeletrico.app",
             "https://apps.apple.com/br/app/calculadora-ev-phev/id6757408193"
           ],
-          "url": "https://xicaooo.github.io/Calculadora-ev-phev/"
+          "url": "https://evphev.app/"
         },
         {
           "@type": "FAQPage",
@@ -821,141 +821,6 @@
             font-size: 2.5rem;
             font-weight: 800;
         }
-        /* Calculator Section */
-        
-        .calculator {
-            padding: 6rem 2rem;
-            background: linear-gradient(180deg, transparent 0%, rgba(34, 197, 94, 0.05) 50%, transparent 100%);
-        }
-        
-        .calculator-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .calculator-card {
-            background: var(--dark-card);
-            border-radius: 24px;
-            padding: 3rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: var(--card-shadow);
-        }
-        
-        .calculator-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        
-        .input-group label {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-        
-        .input-wrapper {
-            position: relative;
-        }
-        
-        .input-wrapper input {
-            width: 100%;
-            padding: 1rem 1rem 1rem 1rem;
-            background: var(--dark-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-size: 1rem;
-            font-family: 'Outfit', sans-serif;
-            transition: border-color 0.3s ease;
-        }
-        
-        .input-wrapper input:focus {
-            outline: none;
-            border-color: var(--primary-green);
-        }
-        
-        .input-unit {
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.875rem;
-        }
-        
-        .calculator-btn {
-            width: 100%;
-            padding: 1.25rem;
-            background: var(--accent-gradient);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 1.125rem;
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .calculator-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
-        }
-        
-        .calculator-results {
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: none;
-        }
-        
-        .calculator-results.show {
-            display: block;
-            animation: fadeInUp 0.5s ease-out;
-        }
-        
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .result-item {
-            background: var(--dark-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .result-label {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-        }
-        
-        .result-value {
-            font-size: 1.75rem;
-            font-weight: 700;
-        }
-        
-        .result-value.green {
-            color: var(--primary-green);
-        }
-        
-        .result-value.red {
-            color: #ef4444;
-        }
-        
-        .result-value.blue {
-            color: var(--primary-blue);
-        }
         /* Download Section */
         
         .download {
@@ -1371,9 +1236,6 @@
             .feature-card {
                 padding: 1.5rem;
             }
-            .calculator-card {
-                padding: 1.5rem;
-            }
             .savings-card {
                 padding: 1.5rem;
             }
@@ -1385,7 +1247,7 @@
         #preferences{display:flex;gap:5px}
         #preferences select{font:inherit;color:white;background:#162235;border:1px solid #43506a;border-radius:9px;padding:7px;max-width:112px}
         .faq-item.active .faq-answer{max-height:900px}
-        .feature-tab,.section-title,.price,.hero-text,.logo span,.phone-card-title,.result-value{overflow-wrap:anywhere;min-width:0}
+        .feature-tab,.section-title,.price,.hero-text,.logo span,.phone-card-title{overflow-wrap:anywhere;min-width:0}
         .nav-container{gap:10px}
         .nav-links{gap:1rem}
         @media(max-width:1150px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:block}}
@@ -1409,7 +1271,7 @@
             <ul class="nav-links">
                 <li><a href="#funcionalidades">Funcionalidades</a></li>
                 <li><a href="#economia">Economia</a></li>
-                <li><a href="#calculadora">Calculadora</a></li>
+                <li><a href="app/" class="calculator-link">Calculadora</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
             <a href="#download" class="nav-cta">Baixar App</a>
@@ -1422,7 +1284,7 @@
         <button class="mobile-close" onclick="toggleMobileMenu()">✕</button>
         <a href="#funcionalidades" onclick="toggleMobileMenu()">Funcionalidades</a>
         <a href="#economia" onclick="toggleMobileMenu()">Economia</a>
-        <a href="#calculadora" onclick="toggleMobileMenu()">Calculadora</a>
+        <a href="app/" class="calculator-link" onclick="toggleMobileMenu()">Calculadora</a>
         <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
         <a href="#download" onclick="toggleMobileMenu()">Baixar App</a>
     </div>
@@ -1434,16 +1296,8 @@
                 <h1>Calcule se <span>carro elétrico ou PHEV</span> compensa para você</h1>
                 <p>Compare carro elétrico, híbrido plug-in e gasolina com seus números: custo por km, recarga, IPVA, wallbox e economia mensal.</p>
                 <div class="hero-buttons">
-                    <a href="#download" class="btn btn-primary">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7,10 12,15 17,10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
-                        </svg> Baixar Grátis
-                    </a>
-                    <a href="app/" class="btn btn-secondary">
-                        Usar no navegador
-                    </a>
+                    <a href="app/" class="btn btn-primary">Abrir calculadora</a>
+                    <a href="#download" class="btn btn-secondary">Baixar grátis</a>
                 </div>
                 <ul class="hero-metrics">
                     <li>
@@ -1452,7 +1306,7 @@
                     </li>
                     <li>
                         <strong>Multi-idioma</strong>
-                        <span>11 idiomas disponíveis no app.</span>
+                        <span>11 idiomas no site e no app.</span>
                     </li>
                     <li>
                         <strong>Tema claro e escuro</strong>
@@ -1611,80 +1465,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Calculator Section -->
-    <section class="calculator" id="calculadora">
-        <div class="calculator-container">
-            <div class="section-header reveal">
-                <span class="section-label">Experimente</span>
-                <h2 class="section-title">Calcule sua economia agora</h2>
-                <p class="section-subtitle">Use nossa calculadora simplificada e veja quanto você pode economizar.</p>
-            </div>
-            <div class="calculator-card reveal">
-                <div class="calculator-grid">
-                    <div class="input-group">
-                        <label for="distance">Distância da viagem</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="distance" placeholder="100" value="100">
-                            <span class="input-unit">km</span>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="consumption">Consumo do EV</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="consumption" placeholder="15" value="15" step="0.1">
-                            <span class="input-unit">kWh/100km</span>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="kwhCost">Custo do kWh</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="kwhCost" placeholder="0.65" value="0.65" step="0.01">
-                            <span class="input-unit">R$/kWh</span>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="gasPrice">Preço da gasolina</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="gasPrice" placeholder="5.50" value="5.50" step="0.01">
-                            <span class="input-unit">R$/L</span>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="gasConsumption">Consumo gasolina</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="gasConsumption" placeholder="12" value="12" step="0.1">
-                            <span class="input-unit">km/L</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="calculator-btn" onclick="calculate()">
-                    ⚡ Calcular Economia
-                </button>
-                <div class="calculator-results" id="results">
-                    <div class="results-grid">
-                        <div class="result-item">
-                            <div class="result-label">Custo Elétrico</div>
-                            <div class="result-value green" id="electricCost">R$ 0,00</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">Custo Gasolina</div>
-                            <div class="result-value red" id="gasCost">R$ 0,00</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">Sua Economia</div>
-                            <div class="result-value blue" id="savings">R$ 0,00</div>
-                        </div>
-                        <div class="result-item">
-                            <div class="result-label">Percentual</div>
-                            <div class="result-value green" id="percentage">0%</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
 
     <!-- SEO Topics Section -->
     <section class="seo-topics" id="duvidas-reais">
@@ -1905,7 +1685,7 @@
                         <ul>
                             <li><a href="#funcionalidades">Funcionalidades</a></li>
                             <li><a href="#economia">Economia</a></li>
-                            <li><a href="#calculadora">Calculadora</a></li>
+                            <li><a href="app/" class="calculator-link">Calculadora</a></li>
                             <li><a href="#faq">FAQ</a></li>
                         </ul>
                     </div>

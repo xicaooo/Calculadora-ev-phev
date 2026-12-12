@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xicaooo.github.io/Calculadora-ev-phev/sitemap.xml
+Sitemap: https://evphev.app/sitemap.xml
