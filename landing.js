@@ -2,6 +2,17 @@ import {selectors,L,examples,cash,lang,currency,locale} from './calc/i18n.js'
 const one=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const text=(s,v)=>all(s).forEach((el,i)=>el.textContent=Array.isArray(v)?v[i]:v)
+// Compatibilidade com a página antiga e favoritos do simulador.
+function openLegacyCalculator(){
+ if(location.hash==='#calculadora') location.replace('calc/'+location.search)
+}
+openLegacyCalculator()
+window.addEventListener('hashchange',openLegacyCalculator)
+one('section#calculadora')?.remove()
+for(const link of all('a[href="#calculadora"],a[href="app/"],a[href="app/#instalar"]')){
+ if(link.hash==='#calculadora')link.classList.add('calculator-link')
+ link.setAttribute('href',link.hash==='#instalar'?'calc/#instalar':'calc/')
+}
 selectors(one('#preferences'),false)
 const calcKeys=['trip','charge','charging','monthly','autonomy','solar']
 const names=calcKeys.map(k=>L['tab'+k[0].toUpperCase()+k.slice(1)])
@@ -36,7 +47,7 @@ function localize(){
  text('a[href="#download"]',L.install)
  text('.hero-text h1',L.appTitle)
  text('.hero-text p,.footer-brand p',L.appSubtitle)
- text('.hero-buttons .btn-primary',L.web)
+ text('.hero-buttons a[href*="calc/"]',L.web)
  text('.hero-metrics strong',[L.features,'11',L.theme,L.offline])
  text('.hero-metrics span',[names.join(' · '),'PT EN ES FR DE IT NL NO SV JA KO','☀ / ☾',L.free])
  text('.phone-app-title',L.appTitle)
