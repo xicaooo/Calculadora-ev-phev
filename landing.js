@@ -14,6 +14,11 @@ for(const link of all('a[href="#calculadora"],a[href="app/"],a[href="app/#instal
  link.setAttribute('href',link.hash==='#instalar'?'calc/#instalar':'calc/')
 }
 selectors(one('#preferences'),false)
+const catalog=one('#catalog')
+if(catalog){
+ catalog.href='/'+lang+'/'
+ if(lang!=='pt')catalog.textContent=L.tabCalculator+' · '+L.myVehicle
+}
 const calcKeys=['trip','charge','charging','monthly','autonomy','solar']
 const names=calcKeys.map(k=>L['tab'+k[0].toUpperCase()+k.slice(1)])
 const short=calcKeys.map(k=>L[k+'ModeDescription'])
@@ -78,7 +83,15 @@ function localize(){
  text('.savings-card h3',[L.shareCardElectric,L.shareCardGasoline])
  text('.savings-result h3',L.historySavings)
  heading('.seo-topics','EV / PHEV',L.features,L.estimate)
- text('.seo-topic-card h3',names);text('.seo-topic-card p',short)
+ const routes=['viagem','recarga','tempo','economia','autonomia','solar']
+ all('.seo-topic-card h3').forEach((title,i)=>{
+  const link=document.createElement('a')
+  link.href='/'+lang+'/'+routes[i]+'/'
+  link.textContent=names[i]
+  link.style.color='inherit'
+  title.replaceChildren(link)
+ })
+ text('.seo-topic-card p',short)
  heading('.download',L.free,L.install,L.appTitle)
  text('.store-info span',['Web','Android','iPhone'])
  text('.store-info strong',[L.web,'Google Play','App Store'])

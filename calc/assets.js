@@ -1,4 +1,4 @@
-const version="caa36980033d7790", assets=[
+const version="a680af842bb07e3c", assets=[
   "./",
   "cars/audi-a3-tfsie.webp",
   "cars/audi-e-tron.webp",

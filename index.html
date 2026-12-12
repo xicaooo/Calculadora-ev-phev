@@ -13,6 +13,7 @@
     <link rel="canonical" href="https://evphev.app/">
     <meta property="og:title" content="Calculadora EV PHEV — custo por km, recarga e economia real">
     <meta property="og:description" content="Simule se carro elétrico ou híbrido plug-in compensa no seu uso: energia, gasolina, IPVA, wallbox e economia mensal.">
+    <meta property="og:image" content="https://evphev.app/calc/evphev-512.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://evphev.app/">
     <meta property="og:locale" content="pt_BR">
@@ -20,7 +21,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Calculadora EV PHEV — simule a economia no uso real">
     <meta name="twitter:description" content="Compare EV, PHEV e gasolina com seus números: custo por km, recarga, IPVA e economia mensal.">
-    <title>Calculadora EV PHEV grátis | carro elétrico, híbrido plug-in e gasolina</title>
+    <title>Calculadora de carros elétricos e híbridos plug-in | EV PHEV</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -29,14 +30,16 @@
           "@type": "SoftwareApplication",
           "name": "Calculadora EV PHEV",
           "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Android, iOS",
+          "operatingSystem": "Web, Android, iOS",
+          "browserRequirements": "JavaScript",
+          "featureList": ["Recarga", "Tempo de carregamento", "Viagem", "Economia mensal", "Autonomia", "Energia solar"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
           "description": "Calculadora gratuita para comparar carro elétrico, híbrido plug-in e gasolina usando custo por km, recarga, combustível, IPVA e economia mensal.",
           "downloadUrl": [
             "https://play.google.com/store/apps/details?id=com.calculadoraeletrico.app",
             "https://apps.apple.com/br/app/calculadora-ev-phev/id6757408193"
           ],
-          "url": "https://evphev.app/"
+          "url": "https://evphev.app/calc/"
         },
         {
           "@type": "FAQPage",
@@ -1470,23 +1473,23 @@
             </div>
             <div class="seo-topics-grid reveal">
                 <article class="seo-topic-card">
-                    <h3>Carro elétrico vale a pena?</h3>
+                    <h3><a style="color:inherit;text-underline-offset:4px" href="/pt/economia/">Carro elétrico vale a pena?</a></h3>
                     <p>Compare energia, gasolina, km por mês e custo por quilômetro para ver quando a economia aparece no seu uso.</p>
                 </article>
                 <article class="seo-topic-card">
-                    <h3>Quanto custa carregar?</h3>
-                    <p>Use sua tarifa em R$/kWh, consumo em kWh/100 km e distância rodada para estimar cada recarga.</p>
+                    <h3><a style="color:inherit;text-underline-offset:4px" href="/pt/recarga/">Quanto custa carregar?</a></h3>
+                    <p>Com uma bateria de 44,9 kWh, ir de 20% a 80% custa R$ 26,94 a R$ 0,85/kWh, com eficiência de 85% e sem taxas extras.</p>
                 </article>
                 <article class="seo-topic-card">
-                    <h3>BYD Dolphin consumo real</h3>
+                    <h3><a style="color:inherit;text-underline-offset:4px" href="/pt/cars/byd-dolphin/">BYD Dolphin consumo real</a></h3>
                     <p>Simule o custo por km do Dolphin e compare com um carro a gasolina no mesmo trajeto.</p>
                 </article>
                 <article class="seo-topic-card">
-                    <h3>BYD Song Plus economia</h3>
+                    <h3><a style="color:inherit;text-underline-offset:4px" href="/pt/cars/byd-song-plus/">BYD Song Plus economia</a></h3>
                     <p>Veja como modo elétrico, gasolina/etanol e recarga mudam a conta do híbrido plug-in.</p>
                 </article>
                 <article class="seo-topic-card">
-                    <h3>Wallbox em apartamento</h3>
+                    <h3><a style="color:inherit;text-underline-offset:4px" href="/pt/tempo/">Wallbox em apartamento</a></h3>
                     <p>Compare cenário com tomada, carregador compartilhado, recarga no trabalho ou eletroposto.</p>
                 </article>
                 <article class="seo-topic-card">
@@ -1688,6 +1691,10 @@
                     </div>
                 </div>
             </div>
+            <div style="margin:1.5rem 0;line-height:2.4;color:#86efac">
+                <a id="catalog" href="/pt/" style="color:inherit">Calculadoras e veículos</a><br>
+                <span style="display:flex;gap:10px;flex-wrap:wrap"><a style="color:inherit" href="/pt/" hreflang="pt">PT</a> · <a style="color:inherit" href="/en/" hreflang="en">EN</a> · <a style="color:inherit" href="/es/" hreflang="es">ES</a> · <a style="color:inherit" href="/fr/" hreflang="fr">FR</a> · <a style="color:inherit" href="/de/" hreflang="de">DE</a> · <a style="color:inherit" href="/it/" hreflang="it">IT</a> · <a style="color:inherit" href="/nl/" hreflang="nl">NL</a> · <a style="color:inherit" href="/no/" hreflang="no">NO</a> · <a style="color:inherit" href="/sv/" hreflang="sv">SV</a> · <a style="color:inherit" href="/ja/" hreflang="ja">JA</a> · <a style="color:inherit" href="/ko/" hreflang="ko">KO</a></span>
+            </div>
             <div class="footer-bottom">
                 <p>© 2026 Calculadora EV PHEV. Todos os direitos reservados.</p>
                 <div class="footer-social">
@@ -1861,7 +1868,7 @@
         });
     </script>
 
-<script type="module" src="landing.js?v=calc2"></script>
+<script type="module" src="landing.js?v=catalog"></script>
 </body>
 
 </html>

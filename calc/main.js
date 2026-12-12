@@ -30,7 +30,15 @@ const modes = {
 }
 const car = $('#car'), form = $('.layout form'), result = $('#result')
 selectors($('#preferences'),true)
-document.title=L.appTitle
+if(lang!=='pt'){
+ document.title=L.appTitle+' · '+L.tabCharge+' · '+L.tabTrip
+ document.querySelector('meta[name="description"]').content=L.appSubtitle
+}
+const catalogLink=$('#catalog')
+if(catalogLink){
+ catalogLink.href='/'+lang+'/'
+ if(lang!=='pt')catalogLink.textContent=L.tabCalculator+' · '+L.myVehicle
+}
 $('header a').lastChild.textContent=L.appTitle
 $('#install').textContent=L.install
 $('label[for=car]').textContent=L.myVehicle
@@ -88,9 +96,26 @@ car.value=values.selectedCarId || 'byd-dolphin'
 if(!car.value) car.value='byd-dolphin'
 const selected=()=>cars.find(c=>c.id===car.value)
 function changeCar(){
+ updateEntry()
  const c=selected()
  Object.assign(values,{selectedCarId:c.id,batteryCapacity:String(c.batteryCapacity),consumption:String(c.consumption)})
  render()
+}
+// Deep links take precedence over previous selections, never over unrelated tariffs.
+const entryParams=new URLSearchParams(location.search)
+const requestedMode=entryParams.get('mode')
+if(requestedMode && Object.hasOwn(modes,requestedMode))mode=requestedMode
+const requestedCar=cars.find(c=>c.id===entryParams.get('car'))
+if(requestedCar){
+ car.value=requestedCar.id
+ Object.assign(values,{selectedCarId:requestedCar.id,batteryCapacity:String(requestedCar.batteryCapacity),consumption:String(requestedCar.consumption)})
+}
+function updateEntry(){
+ if(!entryParams.has('mode')&&!entryParams.has('car'))return
+ const url=new URL(location.href)
+ url.searchParams.set('mode',mode)
+ if(entryParams.has('car'))url.searchParams.set('car',car.value)
+ history.replaceState(null,'',url)
 }
 car.onchange=changeCar
 $('#reset').onclick=()=>{values={...defaults};car.value='byd-dolphin';changeCar()}
@@ -100,6 +125,7 @@ for(const [id,[title,,,path]] of Object.entries(modes)){
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+title
  button.onclick=()=>{
    mode=id
+   updateEntry()
    try{sessionStorage.setItem("ev-mode",mode)}catch{}
    render()
  }

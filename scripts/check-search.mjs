@@ -1,0 +1,39 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import {cars} from '../calc/data.js'
+import {locales} from '../calc/locales.js'
+const read=p=>fs.readFileSync(p,'utf8')
+const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+const lang=Object.keys(locales)
+const modes={charge:1,charging:1,trip:1,monthly:1,autonomy:1,solar:1}
+const main=read('calc/main.js')
+const startup=new vm.Script(main.slice(main.indexOf('const entryParams='),main.indexOf('function updateEntry'))+';result=mode')
+assert.equal(new Set(urls).size,4+lang.length*(cars.length+7))
+let tests=0
+for(const path of urls){
+ const html=read(path.slice(1)+(path.endsWith('/')?'index.html':''))
+ for(const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(data)
+ if(!lang.includes(path.split('/')[1]))continue
+ assert(html.includes('rel="canonical" href="https://evphev.app'+path+'"'),path)
+ assert.equal((html.match(/rel="alternate"/g)||[]).length,lang.length)
+ for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+  const u=new URL(ref.replaceAll('&amp;','&'),'https://evphev.app'+path)
+  assert(urls.includes(u.pathname)||fs.existsSync(u.pathname.slice(1)),u.href)
+  if(u.pathname!='/calc/')continue
+  const context={location:u,mode:'charge',values:{kwhCost:3},car:{},cars,modes,URLSearchParams}
+  startup.runInNewContext(context)
+  assert.equal(u.searchParams.get('lang'),path.split('/')[1])
+  assert.equal(context.result,u.searchParams.get('mode')||'charge')
+  assert.equal(context.values.kwhCost,3)
+  if(path.includes('/cars/')){
+   const c=cars.find(c=>path.endsWith('/'+c.id+'/'))
+   assert.equal(context.car.value,c.id)
+   assert.equal(+context.values.batteryCapacity,c.batteryCapacity)
+   assert.equal(+context.values.consumption,c.consumption)
+  }
+  tests++
+ }
+}
+assert.equal(tests,urls.length-4)
+console.log(urls.length,'URLs',tests,'calculator links OK')
