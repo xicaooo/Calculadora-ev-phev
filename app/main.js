@@ -11,7 +11,7 @@ const fields = {
  chargingEfficiency:['Eficiência (%)',85,70,100], chargerFee:['Taxa fixa (R$)',0],
  minuteTariff:['Tarifa (R$/min)',0], idleMinuteTariff:['Ociosidade (R$/min)',0], idleMinutes:['Tempo ocioso (min)',0],
  gasPrice:['Gasolina (R$/L)',6.2,0.01], gasConsumption:['Consumo (km/L)',12,0.01],
- chargingTimeHours:['Horas',2], chargingTimeMinutes:['Minutos',30,0,59],
+ chargingTimeHours:['Horas',1], chargingTimeMinutes:['Minutos',30,0,59],
  finalBattery:['Bateria final (%)',5,0,100], distanceTraveled:['Percurso (km)',45,0.01],
  gasLitersConsumed:['Gasolina usada (L)',0], dailyKmAverage:['Média diária (km)',40,0.01],
  autonomyDistance:['Percurso (km)',100,0.01], autonomyEnergyConsumed:['Energia usada (kWh)',16,0.01],
@@ -21,7 +21,7 @@ const fields = {
 }
 const modes = {
  charge:['Por bateria','Quanto custa recarregar?','initialBattery chargeTargetBattery chargingPower kwhCost','M3 6h17v12H3z M23 10v4 M7 10v4m4-4v4'],
- charging:['Por tempo','Quanto vou carregar?','chargingTimeHours chargingTimeMinutes initialBattery chargingPower kwhCost','M5 3h14M5 21h14M7 3v4l10 10v4M17 3v4L7 17v4'],
+ charging:['Por tempo','Quanto vou carregar?','chargingTimeHours initialBattery chargingPower kwhCost','M5 3h14M5 21h14M7 3v4l10 10v4M17 3v4L7 17v4'],
  trip:['Viagem','Custo da viagem','distanceTraveled kwhCost initialBattery finalBattery gasLitersConsumed chargerFee','M6 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6H17a4 4 0 0 1 0 8H7a3 3 0 1 0 3 3'],
  monthly:['Mensal','Economia mensal','dailyKmAverage kwhCost gasPrice gasConsumption','M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h3'],
  autonomy:['Autonomia','Autonomia real','autonomyDistance autonomyEnergyConsumed batteryCapacity consumption','M3 18a10 10 0 1 1 18 0H3zM12 15l5-6'],
@@ -53,6 +53,75 @@ for(const [id,[title,,,path]] of Object.entries(modes)){
  }
  $('nav').append(button)
 }
+const durations={
+ chargingTimeHours:'Tempo de recarga',
+ idleMinutes:'Tempo ocioso após a recarga',
+ solarSunHours:'Sol pleno por dia'
+}
+function durationField(key){
+ const charge=key==='chargingTimeHours', solar=key==='solarSunHours'
+ const total=charge?Number(values.chargingTimeHours)*60+Number(values.chargingTimeMinutes)
+  :Math.round(Number(values[key])*(solar?60:1))
+ const group=document.createElement('fieldset')
+ group.className='duration'
+ group.dataset.duration=key
+ const legend=document.createElement('legend')
+ legend.textContent=durations[key]
+ group.append(legend)
+ const parts=['Horas','Minutos'].map((unit,i)=>{
+  const label=document.createElement('label'),input=document.createElement('input')
+  label.textContent=unit
+  input.name=charge?['chargingTimeHours','chargingTimeMinutes'][i]:key+(i?'Part':'Hours')
+  input.inputMode='numeric'
+  input.placeholder='0'
+  input.value=String(i?total%60:Math.floor(total/60))
+  input.onfocus=()=>input.select()
+  label.append(input)
+  group.append(label)
+  return input
+ })
+ const hint=document.createElement('small')
+ hint.id=key+'Hint'
+ for(const part of parts)part.setAttribute('aria-describedby',hint.id)
+ group.append(hint)
+ if(charge){
+  const shortcuts=document.createElement('div')
+  shortcuts.className='shortcuts'
+  for(const [minutes,text] of [[30,'30 min'],[60,'1 h'],[90,'1 h 30 min'],[120,'2 h']]){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=text
+   button.onclick=()=>{
+    parts[0].value=String(Math.floor(minutes/60))
+    parts[1].value=String(minutes%60)
+    update()
+   }
+   shortcuts.append(button)
+  }
+  group.append(shortcuts)
+ }
+ return group
+}
+function readDuration(group,inputs){
+ const key=group.dataset.duration
+ const [h,m]=group.querySelectorAll('input')
+ const hours=h.value.trim()||'0',minutes=m.value.trim()||'0'
+ const total=Number(hours)*60+Number(minutes)
+ const hint=group.querySelector('small')
+ let error=''
+ if(!/^\d+$/.test(hours)||!/^\d+$/.test(minutes)||!Number.isSafeInteger(total))
+  error='Use números inteiros. Para 1 h 30 min, digite 1 em Horas e 30 em Minutos.'
+ else if(+minutes>59)error='Use de 0 a 59 minutos. Para 90 minutos, informe 1 h e 30 min.'
+ else if(key==='solarSunHours'&&(total<1||total>1440))error='Informe de 1 minuto a 24 horas de sol por dia.'
+ else if(key==='chargingTimeHours'&&!total)error='Informe pelo menos 1 minuto de recarga.'
+ hint.textContent=error||(+hours+' h '+Number(minutes)+' min · '+total+(total===1?' minuto':' minutos'))
+ hint.className=error?'duration-error':''
+ if(error)return error
+ if(key==='chargingTimeHours'){
+  inputs.chargingTimeHours=hours
+  inputs.chargingTimeMinutes=minutes
+ }else inputs[key]=String(key==='solarSunHours'?total/60:total)
+}
 function render(){
  const c=selected()
  $('#photo').src='cars/'+c.image
@@ -65,6 +134,10 @@ function render(){
  if(['charge','charging'].includes(mode)) extra.push('chargingEfficiency','chargerFee','minuteTariff','idleMinuteTariff','idleMinutes')
  const main=modes[mode][2].split(' ')
  for(const key of new Set([...main,...extra])){
+  if(durations[key]){
+   $(main.includes(key)?'#fields':'#options').append(durationField(key))
+   continue
+  }
   const [name,def,min=0,max=10000000]=fields[key]
   const label=document.createElement('label'), input=document.createElement('input')
   label.textContent=name
@@ -76,7 +149,7 @@ function render(){
    input.value=String(values[key]).replace('.',',')
    input.oninput=()=>{
     const v=input.value.trim().replace(',','.')
-    input.setCustomValidity(!/^\d+(\.\d+)?$/.test(v)|| +v<min || +v>max || (key.startsWith('chargingTime')&&!Number.isInteger(+v)) ? 'Confira o valor de '+name+' ('+min+' a '+max+').' : '')
+    input.setCustomValidity(!/^\d+(\.\d+)?$/.test(v)|| +v<min || +v>max ? 'Confira o valor de '+name+' ('+min+' a '+max+').' : '')
    }
    input.oninput()
    label.append(input)
@@ -105,7 +178,12 @@ function solarProjection(v){
 function update(){
  $('#live').hidden=true
  const inputs={...values,selectedCarId:car.value}
+ for(const group of form.querySelectorAll('fieldset')){
+  const error=readDuration(group,inputs)
+  if(error){result.textContent=error;return}
+ }
  for(const input of form.querySelectorAll('input')){
+  if(input.closest('fieldset'))continue
   if(!input.disabled&&!input.validity.valid){result.textContent=input.validationMessage;return}
   inputs[input.name]=input.type==='checkbox'?input.checked:input.value.trim().replace(',','.')
  }
@@ -137,10 +215,8 @@ function update(){
   const track=add('div','','track')
   track.append(document.createElement('div'));track.firstChild.style.width=end+'%'
   row('Bateria',number(+inputs.initialBattery)+'% → '+number(end)+'%')
-  if(plan){
-   const minutes=r.chargingTimeHours*60+r.chargingTimeMinutes
-   row('Tempo estimado',Math.floor(minutes/60)+' h '+minutes%60+' min')
-  }
+  const minutes=r.chargingTimeHours*60+r.chargingTimeMinutes
+  row(plan?'Tempo estimado':'Tempo informado',Math.floor(minutes/60)+' h '+minutes%60+' min')
   row('Energia da rede',number(plan?r.chargeEnergyBilled:r.energyBilledCharging)+' kWh')
   row('Autonomia adicional','+ '+number(plan?r.chargeRangeAdded:r.additionalRange)+' km')
   savings(plan?r.savingsWithCharge:r.savingsWithCharging)

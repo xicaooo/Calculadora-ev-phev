@@ -93,3 +93,10 @@ details{margin-bottom:0}
 .transfer b{color:var(--text)}
 #guide .transfer img{margin:0;border-radius:6px}
 #guide summary{color:var(--text)}
+.duration{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;min-width:0;margin:0;padding:0;border:0}
+.duration legend{padding:0;margin-bottom:8px;font:17px Outfit}
+.duration small,.shortcuts{grid-column:1/-1}
+.duration-error{color:var(--text);border-left:3px solid #ed6767;padding-left:8px}
+.shortcuts{display:flex;flex-wrap:wrap;gap:6px}
+.shortcuts button{flex:auto;padding:10px 6px;font-size:14px;color:var(--green);background:var(--tint);border:1px solid transparent}
+.shortcuts button:hover{border-color:currentColor}
