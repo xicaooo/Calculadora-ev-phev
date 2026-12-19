@@ -30,7 +30,8 @@ const modes = {
  solar:['Solar','Recarga com painéis solares','monthlyKm consumption kwhCost solarEfficiency','M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0']
 }
 const car = $('#car'), form = $('.layout form'), result = $('#result')
-const measure=setupMeasurement(lang)
+const measure=setupMeasurement()
+let explicitCar=false
 selectors($('#preferences'),true)
 if(lang!=='pt'){
  document.title=L.appTitle+' · '+L.tabCharge+' · '+L.tabTrip
@@ -48,6 +49,7 @@ $('nav').setAttribute('aria-label',L.tabCalculator)
 $('aside small').textContent=L.ads
 $('footer').firstChild.textContent=L.estimate
 $('#reset').textContent=L.reset
+$('#contact').textContent=({pt:'Contato',en:'Contact',es:'Contacto',fr:'Contact',de:'Kontakt',it:'Contatti',nl:'Contact',no:'Kontakt',sv:'Kontakt',ja:'お問い合わせ',ko:'문의'})[lang]||'Contact'
 $('footer a').textContent=L.privacy+' (PT)'
 $('#guideTitle').textContent=L.install
 $('.transfer div').textContent=L.qr
@@ -109,6 +111,7 @@ const requestedMode=entryParams.get('mode')
 if(requestedMode && Object.hasOwn(modes,requestedMode))mode=requestedMode
 const requestedCar=cars.find(c=>c.id===entryParams.get('car'))
 if(requestedCar){
+ explicitCar=true
  car.value=requestedCar.id
  Object.assign(values,{selectedCarId:requestedCar.id,batteryCapacity:String(requestedCar.batteryCapacity),consumption:String(requestedCar.consumption)})
 }
@@ -119,17 +122,18 @@ function updateEntry(){
  if(entryParams.has('car'))url.searchParams.set('car',car.value)
  history.replaceState(null,'',url)
 }
-car.onchange=()=>{changeCar();measure('web_vehicle_selected',selected(),mode)}
-$('#reset').onclick=()=>{values={...defaults};car.value='byd-dolphin';changeCar()}
+car.onchange=()=>{explicitCar=true;changeCar();measure('selection',car.value,mode)}
+$('#reset').onclick=()=>{explicitCar=false;values={...defaults};car.value='byd-dolphin';changeCar()}
 for(const [id,[title,,,path]] of Object.entries(modes)){
  const button=document.createElement('button')
  button.dataset.mode=id
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+title
  button.onclick=()=>{
+   const changed=mode!==id
    mode=id
    updateEntry()
    try{sessionStorage.setItem("ev-mode",mode)}catch{}
-   render()
+   if(render() && changed)measure('simulation',explicitCar?car.value:'',mode)
  }
  $('nav').append(button)
 }
@@ -239,7 +243,7 @@ function render(){
  }
  $('details').hidden=!$('#options').children.length
  $('summary').textContent=mode==='solar'?L.customizeSolarCalculator:L.settings
- update()
+ return update()
 }
 const number=v=>v.toLocaleString(locale,{maximumFractionDigits:2})
 const money=cash
@@ -337,7 +341,7 @@ function update(){
  return true
 }
 function completeSimulation(){
- if(update())measure('web_simulation_completed',selected(),mode)
+ if(update())measure('simulation',explicitCar?car.value:'',mode)
 }
 form.oninput=update
 form.onchange=e=>{if(e.target.matches('input'))completeSimulation()}
