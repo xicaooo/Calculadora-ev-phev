@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {setupMeasurement} from '../calc/measurement.js'
+import {setupMeasurement} from '../calc/usage-count.js'
 import worker from '../usage-worker/worker.js'
 
 const origin='https://evphev.app', endpoint=origin+'/__evphev_count'

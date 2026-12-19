@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(p,'utf8')
 const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
 const lang=Object.keys(locales)
 const modes={charge:1,charging:1,trip:1,monthly:1,autonomy:1,solar:1}
-const main=read('calc/main.js')
+const main=read('calc/app-web.js')
 const startup=new vm.Script(main.slice(main.indexOf('const entryParams='),main.indexOf('function updateEntry'))+';result=mode')
 assert.equal(new Set(urls).size,4+lang.length*(cars.length+7))
 let tests=0

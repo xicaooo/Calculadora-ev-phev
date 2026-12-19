@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(f,'utf8')
 const url=(f,mime)=>'data:'+mime+';base64,'+fs.readFileSync(f).toString('base64')
 const photos=Object.fromEntries(fs.readdirSync('cars').map(f=>[f,url('cars/'+f,'image/webp')]))
 const css=read('style.css').replace(/url\((\w+\.ttf)\)/g,(_,f)=>'url('+url(f,'font/ttf')+')')
-const js=['locales','i18n','data','engine','solar','sponsor','measurement','main'].map(f=>read(f+'.js')).join('\n')
+const js=['locales','i18n','data','engine','solar','sponsor','usage-count','app-web'].map(f=>read(f+'.js')).join('\n')
  .replace(/^import .*$/gm,'').replace(/^export /gm,'')
  .replace("'cars/'+c.image",'photos[c.image]').split("if('serviceWorker' in navigator)")[0]
 const html=read('index.html').replace(/<link[^>]+>/g,'').replace(/<script defer.*<\/script>/,'').replace(/<script type="module".*<\/script>/,'<style>'+css+'</style>')

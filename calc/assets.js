@@ -1,5 +1,6 @@
-const version="156e0a5a5242ded5", assets=[
+const version="00ea9e5907feef96", assets=[
   "./",
+  "app-web.js",
   "cars/audi-a3-tfsie.webp",
   "cars/audi-e-tron.webp",
   "cars/audi-q6.webp",
@@ -98,5 +99,6 @@ const version="156e0a5a5242ded5", assets=[
   "qr.svg",
   "solar.js",
   "sponsor.js",
-  "style.css"
+  "style.css",
+  "usage-count.js"
 ]
