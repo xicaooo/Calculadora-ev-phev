@@ -57,7 +57,7 @@ ${langs(route)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin+image}"><meta property="og:url" content="${url}">
 <link rel="icon" href="/calc/evphev-48.png"><link rel="stylesheet" href="/catalog.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
-<body><header><a href="/?lang=${k}"><img src="/calc/evphev-48.png" width="36" height="36" alt="">EV PHEV</a>${link(root+'#cars',vehicles)}</header>
+<body><header><a href="${root}"><img src="/calc/evphev-48.png" width="36" height="36" alt="">EV PHEV</a>${link(root+'#cars',vehicles)}</header>
 <main><h1>${esc(title)}</h1>${body}</main>
 <footer>${link(root,headline)}<nav>${languages.map(code=>link('/'+code+'/'+route,code.toUpperCase())).join(' ')}</nav></footer></body></html>`
   assert(!/undefined|NaN|Infinity/.test(html),path)

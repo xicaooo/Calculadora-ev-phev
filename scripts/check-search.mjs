@@ -4,7 +4,12 @@ import vm from 'node:vm'
 import {cars} from '../calc/data.js'
 import {locales} from '../calc/locales.js'
 const read=p=>fs.readFileSync(p,'utf8')
-const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+const sitemapUrls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]))
+for(const u of sitemapUrls){
+ assert.equal(u.origin,'https://evphev.app',u.href)
+ assert(!u.search&&!u.hash&&!u.pathname.startsWith('/app/'),u.href)
+}
+const urls=sitemapUrls.map(u=>u.pathname)
 const lang=Object.keys(locales)
 const modes={charge:1,charging:1,trip:1,monthly:1,autonomy:1,solar:1}
 const main=read('calc/app-web.js')
@@ -17,6 +22,9 @@ for(const path of urls){
  if(!lang.includes(path.split('/')[1]))continue
  assert(html.includes('rel="canonical" href="https://evphev.app'+path+'"'),path)
  assert.equal((html.match(/rel="alternate"/g)||[]).length,lang.length)
+ const localizedHome='/'+path.split('/')[1]+'/'
+ assert(html.includes('<header><a href="'+localizedHome+'">'),path)
+ assert(!html.includes('href="/?lang='),path)
  for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const u=new URL(ref.replaceAll('&amp;','&'),'https://evphev.app'+path)
   if(u.origin!=='https://evphev.app'){assert.equal(u.protocol,'https:',u.href);continue}
