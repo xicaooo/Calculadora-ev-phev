@@ -107,9 +107,15 @@ label,.row,h1,strong,header a,summary,#live{overflow-wrap:anywhere}
 #live b{min-width:35%}
 @media(max-width:760px){nav button{flex-basis:auto}#preferences select{font-size:16px;padding:6px}}
 
-#measurement{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
-#measurement p{margin:0 0 8px}
+#measurement{
+ position:fixed;z-index:5;inset:auto auto max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ width:min(410px,calc(100% - 24px));padding:12px 14px;background:var(--panel);color:var(--text);
+ border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #0003;font-size:14px
+}
+#measurement p{margin:0 0 8px;line-height:1.45}
+#measurement a{text-underline-offset:3px}
 .measurement-actions{display:flex;gap:8px;flex-wrap:wrap}
-.measurement-actions button{padding:7px 12px;border:1px solid var(--line);color:var(--text)}
-.measurement-actions button:hover{border-color:var(--green)}
+.measurement-actions button{padding:6px 12px;min-height:34px;border:1px solid var(--line);color:var(--text)}
+.measurement-actions button:hover,.measurement-actions button:focus-visible{border-color:var(--green)}
 #measurement-preferences[hidden]{display:none}
+body:has(#measurement:not([hidden])){padding-bottom:calc(110px + env(safe-area-inset-bottom))}

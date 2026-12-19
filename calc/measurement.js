@@ -2,17 +2,17 @@ const id='G-28EQY1GWK3'
 const preference='ev-web-measurement-v1'
 const disable='ga-disable-'+id
 const copies={
- pt:['Contato','Podemos usar o Google Analytics para contar quais carros são selecionados e simulados? As tarifas, distâncias e outros valores digitados não são enviados.','Permitir','Não permitir','Preferências de medição','Privacidade'],
- en:['Contact','May we use Google Analytics to count which cars are selected and simulated? Rates, distances and other values you enter are not sent.','Allow','Decline','Analytics preferences','Privacy'],
- es:['Contacto','¿Podemos usar Google Analytics para contar qué coches se seleccionan y simulan? No se envían tarifas, distancias ni otros valores que introduzcas.','Permitir','No permitir','Preferencias de medición','Privacidad'],
- fr:['Contact','Pouvons-nous utiliser Google Analytics pour compter les véhicules sélectionnés et simulés ? Les tarifs, distances et autres valeurs saisies ne sont pas envoyés.','Autoriser','Refuser','Préférences de mesure','Confidentialité'],
- de:['Kontakt','Dürfen wir mit Google Analytics zählen, welche Autos ausgewählt und berechnet werden? Tarife, Entfernungen und andere Eingaben werden nicht gesendet.','Erlauben','Ablehnen','Analyseeinstellungen','Datenschutz'],
- it:['Contatti','Possiamo usare Google Analytics per contare le auto selezionate e simulate? Tariffe, distanze e altri valori inseriti non vengono inviati.','Consenti','Rifiuta','Preferenze di misurazione','Privacy'],
- nl:['Contact','Mogen we Google Analytics gebruiken om te tellen welke auto’s worden gekozen en doorgerekend? Tarieven, afstanden en andere ingevoerde waarden worden niet verzonden.','Toestaan','Weigeren','Analysevoorkeuren','Privacy'],
- no:['Kontakt','Kan vi bruke Google Analytics til å telle hvilke biler som velges og beregnes? Priser, avstander og andre verdier du angir, sendes ikke.','Tillat','Avslå','Innstillinger for analyse','Personvern'],
- sv:['Kontakt','Får vi använda Google Analytics för att räkna vilka bilar som väljs och beräknas? Priser, avstånd och andra värden du anger skickas inte.','Tillåt','Avböj','Analysinställningar','Integritet'],
- ja:['お問い合わせ','選択・シミュレーションされた車種を集計するために Google Analytics を使用してもよいですか？入力した料金や距離などは送信されません。','許可する','許可しない','計測の設定','プライバシー'],
- ko:['문의','선택하거나 시뮬레이션한 차량을 집계하기 위해 Google Analytics를 사용해도 될까요? 입력한 요금, 거리 등은 전송하지 않습니다.','허용','거부','분석 설정','개인정보 보호']
+ pt:['Contato','Usamos cookies de análise para melhorar a calculadora.','Aceitar','Recusar','Preferências de cookies','Privacidade'],
+ en:['Contact','We use analytics cookies to improve the calculator.','Accept','Decline','Cookie preferences','Privacy'],
+ es:['Contacto','Usamos cookies de análisis para mejorar la calculadora.','Aceptar','Rechazar','Preferencias de cookies','Privacidad'],
+ fr:['Contact','Nous utilisons des cookies de mesure pour améliorer la calculatrice.','Accepter','Refuser','Préférences de cookies','Confidentialité'],
+ de:['Kontakt','Wir verwenden Analyse-Cookies,um den Rechner zu verbessern.','Akzeptieren','Ablehnen','Cookie-Einstellungen','Datenschutz'],
+ it:['Contatti','Usiamo cookie di analisi per migliorare il calcolatore.','Accetta','Rifiuta','Preferenze sui cookie','Privacy'],
+ nl:['Contact','We gebruiken analysecookies om de calculator te verbeteren.','Accepteren','Weigeren','Cookievoorkeuren','Privacy'],
+ no:['Kontakt','Vi bruker analysecookies for å forbedre kalkulatoren.','Godta','Avslå','Informasjonskapsler','Personvern'],
+ sv:['Kontakt','Vi använder analyscookies för att förbättra kalkylatorn.','Acceptera','Avböj','Cookieinställningar','Integritet'],
+ ja:['お問い合わせ','計算ツールの改善に分析用 Cookie を使用します。','許可する','拒否する','Cookie の設定','プライバシー'],
+ ko:['문의','계산기를 개선하기 위해 분석 쿠키를 사용합니다.','동의','거부','쿠키 설정','개인정보 보호']
 }
 export const measurementCopy=lang=>copies[lang]||copies.en
 
@@ -20,6 +20,7 @@ export function setupMeasurement(lang){
  const [contact,description,allow,decline,preferences,privacy]=measurementCopy(lang)
  const banner=document.querySelector('#measurement')
  const open=document.querySelector('#measurement-preferences')
+ banner.setAttribute('aria-label',preferences)
  const onSite=location.origin==='https://evphev.app' && location.pathname.startsWith('/calc/')
  let choice
  let loaded=false
