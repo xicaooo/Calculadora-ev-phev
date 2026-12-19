@@ -1246,6 +1246,10 @@
         .faq-item.active .faq-answer{max-height:900px}
         .feature-tab,.section-title,.price,.hero-text,.logo span,.phone-card-title{overflow-wrap:anywhere;min-width:0}
         .nav-container{gap:10px}
+        #contato{scroll-margin-top:100px;padding:1.2rem 0;margin-top:1.5rem;border-block:1px solid rgba(134,239,172,.24)}
+        #contato h2{font-size:1.3rem;margin:0 0 .35rem}
+        #contato p{margin:0 0 .6rem}
+        #contato a{color:#86efac;font-weight:600;text-underline-offset:4px}
         .nav-links{gap:1rem}
         @media(max-width:1150px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:block}}
         @media(max-width:700px){nav .logo span{display:none}#preferences select{font-size:16px}.nav-container{padding-inline:0}}
@@ -1270,6 +1274,7 @@
                 <li><a href="#economia">Economia</a></li>
                 <li><a href="calc/" class="calculator-link">Calculadora</a></li>
                 <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
             <a href="#download" class="nav-cta">Baixar App</a>
             <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
@@ -1283,6 +1288,7 @@
         <a href="#economia" onclick="toggleMobileMenu()">Economia</a>
         <a href="calc/" class="calculator-link" onclick="toggleMobileMenu()">Calculadora</a>
         <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+        <a href="#contato" onclick="toggleMobileMenu()">Contato</a>
         <a href="#download" onclick="toggleMobileMenu()">Baixar App</a>
     </div>
 
@@ -1691,6 +1697,11 @@
                     </div>
                 </div>
             </div>
+            <section id="contato" aria-labelledby="contato-titulo">
+                <h2 id="contato-titulo">Fale com a gente</h2>
+                <p>Dúvidas, sugestões de carros para o catálogo ou parcerias?</p>
+                <a href="https://www.instagram.com/calculadoraevphev/">Envie uma mensagem no Instagram · @calculadoraevphev</a>
+            </section>
             <div style="margin:1.5rem 0;line-height:2.4;color:#86efac">
                 <a id="catalog" href="/pt/" style="color:inherit">Calculadoras e veículos</a><br>
                 <span style="display:flex;gap:10px;flex-wrap:wrap"><a style="color:inherit" href="/pt/" hreflang="pt">PT</a> · <a style="color:inherit" href="/en/" hreflang="en">EN</a> · <a style="color:inherit" href="/es/" hreflang="es">ES</a> · <a style="color:inherit" href="/fr/" hreflang="fr">FR</a> · <a style="color:inherit" href="/de/" hreflang="de">DE</a> · <a style="color:inherit" href="/it/" hreflang="it">IT</a> · <a style="color:inherit" href="/nl/" hreflang="nl">NL</a> · <a style="color:inherit" href="/no/" hreflang="no">NO</a> · <a style="color:inherit" href="/sv/" hreflang="sv">SV</a> · <a style="color:inherit" href="/ja/" hreflang="ja">JA</a> · <a style="color:inherit" href="/ko/" hreflang="ko">KO</a></span>
@@ -1868,7 +1879,7 @@
         });
     </script>
 
-<script type="module" src="landing.js?v=catalog"></script>
+<script type="module" src="landing.js?v=contato"></script>
 </body>
 
 </html>

@@ -106,3 +106,10 @@ nav button{white-space:normal;overflow-wrap:anywhere;min-width:0;flex-basis:125p
 label,.row,h1,strong,header a,summary,#live{overflow-wrap:anywhere}
 #live b{min-width:35%}
 @media(max-width:760px){nav button{flex-basis:auto}#preferences select{font-size:16px;padding:6px}}
+
+#measurement{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+#measurement p{margin:0 0 8px}
+.measurement-actions{display:flex;gap:8px;flex-wrap:wrap}
+.measurement-actions button{padding:7px 12px;border:1px solid var(--line);color:var(--text)}
+.measurement-actions button:hover{border-color:var(--green)}
+#measurement-preferences[hidden]{display:none}

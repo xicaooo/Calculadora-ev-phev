@@ -1,3 +1,4 @@
+import {measurementCopy} from './calc/measurement.js'
 import {selectors,L,examples,cash,lang,currency,locale} from './calc/i18n.js'
 const one=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
@@ -49,6 +50,10 @@ function localize(){
  text('a[href="#funcionalidades"]',L.features)
  text('a[href="#economia"]',L.historySavings)
  text('.calculator-link',L.tabCalculator)
+ text('a[href="#contato"]',measurementCopy(lang)[0])
+ text('#contato-titulo',measurementCopy(lang)[0])
+ text('#contato p','Questions, vehicle suggestions or partnerships?')
+ text('#contato a','Instagram · @calculadoraevphev')
  text('a[href="#download"]',L.install)
  text('.hero-text h1',L.appTitle)
  text('.hero-text p,.footer-brand p',L.appSubtitle)

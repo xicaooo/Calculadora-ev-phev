@@ -1,4 +1,4 @@
-const version="a680af842bb07e3c", assets=[
+const version="7c1d556279f1a50e", assets=[
   "./",
   "cars/audi-a3-tfsie.webp",
   "cars/audi-e-tron.webp",
@@ -92,6 +92,7 @@ const version="a680af842bb07e3c", assets=[
   "locales.js",
   "main.js",
   "manifest.webmanifest",
+  "measurement.js",
   "outfit-license.txt",
   "outfit.ttf",
   "qr.svg",

@@ -3,6 +3,7 @@ import {calculateSolarProjection} from './solar.js'
 import {cars,messages} from './data.js'
 import {calculateResults} from './engine.js'
 import {sponsor,adsense,loadAd} from './sponsor.js'
+import {setupMeasurement} from './measurement.js'
 
 const $ = selector => document.querySelector(selector)
 const fields = {
@@ -29,6 +30,7 @@ const modes = {
  solar:['Solar','Recarga com painéis solares','monthlyKm consumption kwhCost solarEfficiency','M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0']
 }
 const car = $('#car'), form = $('.layout form'), result = $('#result')
+const measure=setupMeasurement(lang)
 selectors($('#preferences'),true)
 if(lang!=='pt'){
  document.title=L.appTitle+' · '+L.tabCharge+' · '+L.tabTrip
@@ -117,7 +119,7 @@ function updateEntry(){
  if(entryParams.has('car'))url.searchParams.set('car',car.value)
  history.replaceState(null,'',url)
 }
-car.onchange=changeCar
+car.onchange=()=>{changeCar();measure('web_vehicle_selected',selected(),mode)}
 $('#reset').onclick=()=>{values={...defaults};car.value='byd-dolphin';changeCar()}
 for(const [id,[title,,,path]] of Object.entries(modes)){
  const button=document.createElement('button')
@@ -172,7 +174,7 @@ function durationField(key){
    button.onclick=()=>{
     parts[0].value=String(Math.floor(minutes/60))
     parts[1].value=String(minutes%60)
-    update()
+    completeSimulation()
    }
    shortcuts.append(button)
   }
@@ -332,9 +334,14 @@ function update(){
   row(L.solarSimplePayback,r.paybackYears>0?number(r.paybackYears)+' '+L.solarYears:'—')
   add('p',L.solarEstimateNote,'check')
  }
+ return true
+}
+function completeSimulation(){
+ if(update())measure('web_simulation_completed',selected(),mode)
 }
 form.oninput=update
-form.onsubmit=e=>e.preventDefault()
+form.onchange=e=>{if(e.target.matches('input'))completeSimulation()}
+form.onsubmit=e=>{e.preventDefault();completeSimulation()}
 render()
 if(sponsor && navigator.onLine){
  const img=$('aside img')
