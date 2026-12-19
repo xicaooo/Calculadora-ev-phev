@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {cars} from '../calc/data.js'
+import {ptGuides} from './pt-vehicle-guides.mjs'
 import {locales} from '../calc/locales.js'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -41,6 +42,7 @@ for(const k of languages){
  if(k==='pt')Object.assign(titles,{charge:'Quanto custa carregar um carro elétrico?',charging:'Tempo de recarga de um carro elétrico',trip:'Custo de viagem de carro elétrico ou híbrido',monthly:'Economia mensal com carro elétrico',autonomy:'Autonomia de um carro elétrico',solar:'Energia solar para carregar um carro elétrico'})
  const modesNav=keys.map(m=>link(root+modes[m]+'/',titles[m])).join('')
  const cards='<div class="grid">'+modesNav+'</div>'
+ const featured=k==='pt'?'<section aria-labelledby="featured-vehicles"><h2 id="featured-vehicles">Comparações por versão</h2><p>Autonomia, bateria, recarga e equipamentos dos carros mais comentados por aqui.</p><div class="grid">'+list.filter(c=>Object.hasOwn(ptGuides,c.id)).map(c=>link(root+model(c),name(c))).join('')+'</div></section>':''
  const catalog='<h2 id="cars">'+vehicles+'</h2><div class="grid">'+list.map(c=>link(root+model(c),name(c))).join('')+'</div>'
  function page(route,title,desc,body,image='/calc/evphev-512.png'){
   const path=root+route,url=origin+path
@@ -63,7 +65,7 @@ ${langs(route)}
   write(path.slice(1)+'index.html',html)
  }
  const button=(params,label)=>'<div class="cta">'+link(app+params,label)+'</div>'
- page('',headline,L.appSubtitle,'<p>'+esc(L.appSubtitle)+'</p>'+button('',L.tabCalculator)+cards+catalog)
+ page('',headline,L.appSubtitle,'<p>'+esc(L.appSubtitle)+'</p>'+button('',L.tabCalculator)+cards+featured+catalog)
  const sample=list.find(c=>c.id==='byd-dolphin')
  const table=rows=>'<dl>'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'
  const assumptions=()=>'<p class="note">'+esc(note)+'</p>'
@@ -74,6 +76,28 @@ ${langs(route)}
   const title=cost+' '+name(c)+(k==='pt'?'?':'')
   const answer='20% → 80% · '+money(e*price)+' ('+n(e)+' kWh × '+money(price)+'/kWh)'
   const stats=table([[L.metricBattery,n(b)+' kWh'],[L.metricConsumption,n(v)+' kWh/100 km'],[L.energyBilled,n(b)+' × 60% ÷ '+n(eff)+' ≈ '+n(e)+' kWh'],[L.estimatedChargingTime,n(e)+' kWh ÷ '+n(power)+' kW ≈ '+n(e/power)+' h'],[L.additionalRange,n(b*.6)+' kWh × 100 ÷ '+n(v)+' ≈ '+n(b*60/v)+' km'],[L.shareCardElectric+' · 100 km',n(v)+' ÷ '+n(eff)+' × '+money(price)+' ≈ '+money(v/eff*price)],[L.shareCardGasoline+' · 100 km','100 ÷ '+n(+L.defaults.gasConsumption)+' km/L × '+money(+L.defaults.gasPrice)+'/L ≈ '+money(100/L.defaults.gasConsumption*L.defaults.gasPrice)]])
+  if(k==='pt'&&Object.hasOwn(ptGuides,c.id)){
+   const guide=ptGuides[c.id], hasRates=guide.variants.some(v=>v.length>3)
+   const comparison='<div class="spec-grid">'+guide.variants.map(([trim,capacity,range,ac,dc])=>
+    '<section class="spec-trim"><h3>'+esc(trim)+'</h3>'+table([
+      ['Bateria',n(capacity)+' kWh'],[c.vehicleType==='phev'?'Autonomia elétrica':'Autonomia Inmetro',n(range)+' km'],
+      ...(hasRates?[['Wallbox (AC), até',ac],['Recarga rápida (DC), pico',dc]]:[])
+    ])+'</section>').join('')+'</div>'
+   const prices=guide.variants.map(([trim,capacity])=>[trim,n(capacity*.6/.9)+' kWh da rede · '+money(capacity*.6/.9)])
+   const costs=table(prices)
+   const related='<h2>Mais comparações por versão</h2><div class="grid">'+list.filter(x=>x.id!==c.id&&Object.hasOwn(ptGuides,x.id)).map(x=>link(root+model(x),name(x))).join('')+'</div>'
+   const sources='<ul>'+guide.sources.map(([label,url])=>'<li>'+link(url,label)+'</li>').join('')+'</ul>'
+   const note=c.vehicleType==='phev'?'A autonomia elétrica homologada não é a autonomia total do híbrido.':'A autonomia do Inmetro é de ciclo padronizado. Velocidade, clima e trajeto mudam o alcance na prática.'
+   page(model(c),guide.title,guide.description,
+    '<p>'+esc(guide.intro)+'</p><img class="guide-car" src="'+image+'" alt="'+esc(name(c))+'" width="280" height="150">'+
+    '<h2>O que muda entre as versões?</h2>'+comparison+'<p class="note">'+esc(note)+'</p>'+
+    '<h2>Exemplo: quanto custa carregar de 20% a 80%?</h2><p>Usamos uma tarifa ilustrativa de R$ 1,00/kWh e eficiência de 90%. A conta divide a energia reposta na bateria por 0,90 para estimar o que sai da rede. Não inclui taxas fixas.</p>'+
+    costs+'<p>'+esc(guide.example)+'</p>'+button('&mode=charge&car='+c.id,'Simular com a sua tarifa')+
+    '<p class="note">A calculadora abre com um perfil de referência do modelo. Use “Configurações” para ajustar a bateria e o consumo se estiver simulando outra versão.</p>'+
+    guide.details.map(([heading,body])=>'<h2>'+esc(heading)+'</h2><p>'+esc(body)+'</p>').join('')+
+    '<h2>Fontes consultadas</h2>'+sources+related,image)
+   continue
+  }
   page(model(c),title,name(c)+' · '+answer+' · '+L.estimatedChargingTime+' ≈ '+n(e/power)+' h',`<img class="car" src="${image}" alt="${esc(name(c))}"><strong>${c.vehicleType.toUpperCase()} · ${answer}</strong>`+button('&mode=charge&car='+c.id,cta+' · '+name(c))+stats+assumptions()+cards,image)
  }
  for(const m of keys){

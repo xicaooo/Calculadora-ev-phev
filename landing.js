@@ -89,14 +89,15 @@ function localize(){
  text('.savings-result h3',L.historySavings)
  heading('.seo-topics','EV / PHEV',L.features,L.estimate)
  const routes=['viagem','recarga','tempo','economia','autonomia','solar']
- all('.seo-topic-card h3').forEach((title,i)=>{
+ all('#duvidas-reais .seo-topic-card h3').forEach((title,i)=>{
   const link=document.createElement('a')
   link.href='/'+lang+'/'+routes[i]+'/'
   link.textContent=names[i]
   link.style.color='inherit'
   title.replaceChildren(link)
  })
- text('.seo-topic-card p',short)
+ text('#duvidas-reais .seo-topic-card p',short)
+ one('#comparacoes').hidden=true
  heading('.download',L.free,L.install,L.appTitle)
  text('.store-info span',['Web','Android','iPhone'])
  text('.store-info strong',[L.web,'Google Play','App Store'])

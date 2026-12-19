@@ -25,3 +25,10 @@ dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 footer{border-top:1px solid #334155;padding:24px 0}
 nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:620px){.car{display:block;float:none;margin:0 auto 16px;width:70%}dl div{display:block}dd{text-align:left}strong{font-size:18px}}
+
+.guide-car{display:block;width:min(100%,280px);object-fit:contain;margin-block:16px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.spec-trim{min-width:0;border:1px solid #32435d;border-radius:14px;background:#19263c;padding:12px 16px}
+.spec-trim h3{margin:0}
+.spec-trim dl{padding:0;margin:0;border:0;border-radius:0}
+.spec-trim dl div{padding:10px 0}

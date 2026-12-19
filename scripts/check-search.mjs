@@ -19,6 +19,7 @@ for(const path of urls){
  assert.equal((html.match(/rel="alternate"/g)||[]).length,lang.length)
  for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const u=new URL(ref.replaceAll('&amp;','&'),'https://evphev.app'+path)
+  if(u.origin!=='https://evphev.app'){assert.equal(u.protocol,'https:',u.href);continue}
   assert(urls.includes(u.pathname)||fs.existsSync(u.pathname.slice(1)),u.href)
   if(u.pathname!='/calc/')continue
   const context={location:u,mode:'charge',values:{kwhCost:3},car:{},cars,modes,URLSearchParams}
@@ -36,4 +37,10 @@ for(const path of urls){
  }
 }
 assert.equal(tests,urls.length-4)
+for(const id of ['byd-dolphin-mini','geely-ex2','geely-ex5','jaecoo-7-phev']){
+ const p='/pt/cars/'+id+'/'
+ assert(read(p.slice(1)+'index.html').includes('Fontes consultadas'))
+ assert(read('index.html').includes(p)&&read('pt/index.html').includes(p))
+}
+
 console.log(urls.length,'URLs',tests,'calculator links OK')
