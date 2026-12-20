@@ -106,3 +106,5 @@ nav button{white-space:normal;overflow-wrap:anywhere;min-width:0;flex-basis:125p
 label,.row,h1,strong,header a,summary,#live{overflow-wrap:anywhere}
 #live b{min-width:35%}
 @media(max-width:760px){nav button{flex-basis:auto}#preferences select{font-size:16px;padding:6px}}
+
+#calculate{margin-top:18px;min-height:48px}

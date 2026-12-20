@@ -1,4 +1,4 @@
-const version="00ea9e5907feef96", assets=[
+const version="2835347f27aef278", assets=[
   "./",
   "app-web.js",
   "cars/audi-a3-tfsie.webp",

@@ -49,6 +49,7 @@ $('nav').setAttribute('aria-label',L.tabCalculator)
 $('aside small').textContent=L.ads
 $('footer').firstChild.textContent=L.estimate
 $('#reset').textContent=L.reset
+$('#calculate').textContent=L.calculate
 $('#contact').textContent=({pt:'Contato',en:'Contact',es:'Contacto',fr:'Contact',de:'Kontakt',it:'Contatti',nl:'Contact',no:'Kontakt',sv:'Kontakt',ja:'お問い合わせ',ko:'문의'})[lang]||'Contact'
 $('footer a').textContent=L.privacy+' (PT)'
 $('#guideTitle').textContent=L.install
@@ -129,11 +130,11 @@ for(const [id,[title,,,path]] of Object.entries(modes)){
  button.dataset.mode=id
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+title
  button.onclick=()=>{
-   const changed=mode!==id
+   if(mode===id)return
    mode=id
    updateEntry()
    try{sessionStorage.setItem("ev-mode",mode)}catch{}
-   if(render() && changed)measure('simulation',explicitCar?car.value:'',mode)
+   render()
  }
  $('nav').append(button)
 }
@@ -178,7 +179,7 @@ function durationField(key){
    button.onclick=()=>{
     parts[0].value=String(Math.floor(minutes/60))
     parts[1].value=String(minutes%60)
-    completeSimulation()
+    editInputs()
    }
    shortcuts.append(button)
   }
@@ -243,7 +244,7 @@ function render(){
  }
  $('details').hidden=!$('#options').children.length
  $('summary').textContent=mode==='solar'?L.customizeSolarCalculator:L.settings
- return update()
+ editInputs()
 }
 const number=v=>v.toLocaleString(locale,{maximumFractionDigits:2})
 const money=cash
@@ -261,16 +262,20 @@ function solarProjection(v){
  const generation=installed*Math.max(0.5,v.solarSunHours)*30*Math.max(10,v.solarSystemEfficiency)/100
  return {...projection,installed,generation}
 }
-function update(){
+function clearResult(){
  $('#live').hidden=true
+ result.hidden=true
+ result.replaceChildren()
+}
+function readInputs(){
  const inputs={...values,selectedCarId:car.value}
  for(const group of form.querySelectorAll('fieldset')){
   const error=readDuration(group,inputs)
-  if(error){result.textContent=error;return}
+  if(error)return {error}
  }
  for(const input of form.querySelectorAll('input')){
   if(input.closest('fieldset'))continue
-  if(!input.disabled&&!input.validity.valid){result.textContent=input.validationMessage;return}
+  if(!input.disabled&&!input.validity.valid)return {error:input.validationMessage}
   if(input.value!==displayed(input.name,values[input.name])){
    const raw=Number(input.value.trim().replace(',','.'))
    inputs[input.name]=String(+(raw/scale(input.name)).toFixed(9))
@@ -278,10 +283,25 @@ function update(){
  }
  inputs.usedGasoline=+inputs.gasLitersConsumed>0
  inputs.hadChargerFee=+inputs.chargerFee>0
- const {results:r,errorKey}=mode==='solar'?{results:solarProjection(inputs)}:calculateResults({mode,inputs,selectedCar:selected(),t:key=>messages[key]})
- if(errorKey){result.textContent=L[errorKey]||L.invalidInputs;return}
+ return {inputs}
+}
+function rememberInputs(inputs){
  values=inputs
  try{localStorage.setItem(storageKey,JSON.stringify(values))}catch{}
+}
+function editInputs(){
+ clearResult()
+ const {inputs}=readInputs()
+ if(inputs)rememberInputs(inputs)
+}
+function update(){
+ clearResult()
+ const {inputs,error}=readInputs()
+ result.hidden=false
+ if(error){result.textContent=error;return false}
+ const {results:r,errorKey}=mode==='solar'?{results:solarProjection(inputs)}:calculateResults({mode,inputs,selectedCar:selected(),t:key=>messages[key]})
+ if(errorKey||!r){result.textContent=L[errorKey]||L.invalidInputs;return false}
+ rememberInputs(inputs)
  result.replaceChildren()
  function add(tag,text,cls=''){
   const el=document.createElement(tag);el.textContent=text;el.className=cls;result.append(el);return el
@@ -340,12 +360,12 @@ function update(){
  }
  return true
 }
-function completeSimulation(){
+form.oninput=editInputs
+form.onsubmit=e=>{
+ e.preventDefault()
  if(update())measure('simulation',explicitCar?car.value:'',mode)
+ result.focus()
 }
-form.oninput=update
-form.onchange=e=>{if(e.target.matches('input'))completeSimulation()}
-form.onsubmit=e=>{e.preventDefault();completeSimulation()}
 render()
 if(sponsor && navigator.onLine){
  const img=$('aside img')
