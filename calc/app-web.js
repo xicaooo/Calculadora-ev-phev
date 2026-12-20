@@ -3,7 +3,7 @@ import {calculateSolarProjection} from './solar.js'
 import {cars,messages} from './data.js'
 import {calculateResults} from './engine.js'
 import {sponsor,adsense,loadAd} from './sponsor.js'
-import {setupMeasurement} from './usage-count.js'
+import {setupMeasurement,confirmCalculation} from './usage-count.js'
 
 const $ = selector => document.querySelector(selector)
 const fields = {
@@ -50,6 +50,20 @@ $('aside small').textContent=L.ads
 $('footer').firstChild.textContent=L.estimate
 $('#reset').textContent=L.reset
 $('#calculate').textContent=L.calculate
+const connectionCopy=({
+ pt:['Simulações precisam de internet. O servidor soma apenas a operação; os valores digitados ficam no seu dispositivo.','Não foi possível confirmar a simulação. Verifique a conexão e tente novamente.','Confirmando…'],
+ en:['Simulations require internet. The server counts the operation only; your inputs stay on your device.','Could not confirm the simulation. Check your connection and try again.','Confirming…'],
+ es:['Las simulaciones requieren internet. El servidor solo cuenta la operación; tus datos quedan en tu dispositivo.','No se pudo confirmar la simulación. Comprueba tu conexión e inténtalo de nuevo.','Confirmando…'],
+ fr:['Les simulations nécessitent Internet. Le serveur compte uniquement les opérations ; vos saisies restent sur votre appareil.','Simulation non confirmée. Vérifiez votre connexion et réessayez.','Confirmation…'],
+ de:['Simulationen brauchen Internet. Der Server zählt nur die Vorgänge; Ihre Eingaben bleiben auf dem Gerät.','Die Simulation wurde nicht bestätigt. Prüfen Sie die Verbindung und versuchen Sie es erneut.','Wird bestätigt…'],
+ it:['Le simulazioni richiedono Internet. Il server conta solo le operazioni; i valori restano sul dispositivo.','Simulazione non confermata. Controlla la connessione e riprova.','Conferma in corso…'],
+ nl:['Simulaties vereisen internet. De server telt alleen de berekeningen; invoer blijft op je apparaat.','De simulatie is niet bevestigd. Controleer je verbinding en probeer opnieuw.','Bevestigen…'],
+ no:['Simuleringer krever internett. Tjeneren teller bare beregningene; inndata blir på enheten.','Simuleringen ble ikke bekreftet. Sjekk forbindelsen og prøv igjen.','Bekrefter…'],
+ sv:['Simuleringar kräver internet. Servern räknar bara beräkningarna; indata stannar på enheten.','Simuleringen kunde inte bekräftas. Kontrollera anslutningen och försök igen.','Bekräftar…'],
+ ja:['シミュレーションにはインターネット接続が必要です。サーバーは回数のみを集計し、入力値は端末に残ります。','シミュレーションを確認できませんでした。接続を確認して再試行してください。','確認中…'],
+ ko:['시뮬레이션에는 인터넷 연결이 필요합니다. 서버는 횟수만 집계하고 입력값은 기기에 남습니다.','시뮬레이션을 확인할 수 없습니다. 연결을 확인하고 다시 시도하세요.','확인 중…']
+})[lang]
+$('#connection-note').textContent=connectionCopy[0]
 $('#contact').textContent=({pt:'Contato',en:'Contact',es:'Contacto',fr:'Contact',de:'Kontakt',it:'Contatti',nl:'Contact',no:'Kontakt',sv:'Kontakt',ja:'お問い合わせ',ko:'문의'})[lang]||'Contact'
 $('footer a').textContent=L.privacy+' (PT)'
 $('#guideTitle').textContent=L.install
@@ -95,15 +109,16 @@ if(currency!=='BRL')Object.assign(defaults,examples)
 let values={...defaults}, mode='charge'
 try{const current=sessionStorage.getItem('ev-mode');if(Object.hasOwn(modes,current))mode=current}catch{}
 try { Object.assign(values,JSON.parse(localStorage.getItem(storageKey))) } catch {}
+explicitCar=values.modelChosen===true
 for(const c of cars.sort((a,b)=>(a.brand+a.model).localeCompare(b.brand+b.model)))
  car.add(new Option(c.brand+' '+c.model,c.id))
 car.value=values.selectedCarId || 'byd-dolphin'
-if(!car.value) car.value='byd-dolphin'
+if(!car.value){car.value='byd-dolphin';explicitCar=false;values.modelChosen=false}
 const selected=()=>cars.find(c=>c.id===car.value)
 function changeCar(){
  updateEntry()
  const c=selected()
- Object.assign(values,{selectedCarId:c.id,batteryCapacity:String(c.batteryCapacity),consumption:String(c.consumption)})
+ Object.assign(values,{selectedCarId:c.id,modelChosen:explicitCar,batteryCapacity:String(c.batteryCapacity),consumption:String(c.consumption)})
  render()
 }
 // Deep links take precedence over previous selections, never over unrelated tariffs.
@@ -114,7 +129,7 @@ const requestedCar=cars.find(c=>c.id===entryParams.get('car'))
 if(requestedCar){
  explicitCar=true
  car.value=requestedCar.id
- Object.assign(values,{selectedCarId:requestedCar.id,batteryCapacity:String(requestedCar.batteryCapacity),consumption:String(requestedCar.consumption)})
+ Object.assign(values,{selectedCarId:requestedCar.id,modelChosen:true,batteryCapacity:String(requestedCar.batteryCapacity),consumption:String(requestedCar.consumption)})
 }
 function updateEntry(){
  if(!entryParams.has('mode')&&!entryParams.has('car'))return
@@ -294,14 +309,8 @@ function editInputs(){
  const {inputs}=readInputs()
  if(inputs)rememberInputs(inputs)
 }
-function update(){
- clearResult()
- const {inputs,error}=readInputs()
+function showResult(inputs,r){
  result.hidden=false
- if(error){result.textContent=error;return false}
- const {results:r,errorKey}=mode==='solar'?{results:solarProjection(inputs)}:calculateResults({mode,inputs,selectedCar:selected(),t:key=>messages[key]})
- if(errorKey||!r){result.textContent=L[errorKey]||L.invalidInputs;return false}
- rememberInputs(inputs)
  result.replaceChildren()
  function add(tag,text,cls=''){
   const el=document.createElement(tag);el.textContent=text;el.className=cls;result.append(el);return el
@@ -358,12 +367,39 @@ function update(){
   row(L.solarSimplePayback,r.paybackYears>0?number(r.paybackYears)+' '+L.solarYears:'—')
   add('p',L.solarEstimateNote,'check')
  }
- return true
+}
+let pending=false
+function showMessage(message){
+ result.hidden=false
+ result.textContent=message
+ result.focus()
 }
 form.oninput=editInputs
-form.onsubmit=e=>{
+form.onsubmit=async e=>{
  e.preventDefault()
- if(update())measure('simulation',explicitCar?car.value:'',mode)
+ if(pending)return
+ clearResult()
+ const {inputs,error}=readInputs()
+ if(error){showMessage(error);return}
+ const {results:r,errorKey}=mode==='solar'?{results:solarProjection(inputs)}:calculateResults({mode,inputs,selectedCar:selected(),t:key=>messages[key]})
+ if(errorKey||!r){showMessage(L[errorKey]||L.invalidInputs);return}
+ pending=true
+ const button=$('#calculate')
+ const controls=[...document.querySelectorAll('.layout form input,.layout form button,nav button,#reset,#car,#preferences select')].filter(el=>!el.disabled)
+ controls.forEach(el=>el.disabled=true)
+ button.textContent=connectionCopy[2]
+ form.setAttribute('aria-busy','true')
+ let recorded
+ try{recorded=await confirmCalculation(explicitCar?car.value:'',mode)}
+ finally{
+  pending=false
+  controls.forEach(el=>el.disabled=false)
+  button.textContent=L.calculate
+  form.removeAttribute('aria-busy')
+ }
+ if(!recorded){showMessage(connectionCopy[1]);return}
+ rememberInputs(inputs)
+ showResult(inputs,r)
  result.focus()
 }
 render()
@@ -376,7 +412,5 @@ if(sponsor && navigator.onLine){
 }
 else if(adsense && navigator.onLine) loadAd(adsense)
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
-  $('#status').textContent=L.offline
- }).catch(()=>{$('#status').textContent=L.unavailable})
+ navigator.serviceWorker.register('./sw.js').catch(()=>{})
 }

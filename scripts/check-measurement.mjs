@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {setupMeasurement} from '../calc/usage-count.js'
+import {setupMeasurement,confirmCalculation} from '../calc/usage-count.js'
 import worker from '../usage-worker/worker.js'
 
 const origin='https://evphev.app', endpoint=origin+'/__evphev_count'
@@ -55,4 +55,23 @@ assert.equal((await worker.fetch(req(event,{},endpoint+'?test=1'),env)).status,4
 assert.equal((await worker.fetch(new Request(endpoint),env)).status,405)
 assert.equal(writes.length,2)
 assert.equal((await worker.fetch(req(),{})).status,503)
+for(const headers of [{},{'DNT':'1'},{'Sec-GPC':'1'}]){
+ const r=await worker.fetch(req({...event,kind:'calculate'},headers),env)
+ assert.equal(r.status,201)
+ assert.equal(r.headers.get('X-EVPHEV-Recorded'),'1')
+ assert.deepEqual(writes.at(-1).slice(1),['simulation','trip','byd-dolphin-mini','BYD Dolphin Mini'])
+}
+assert.equal(writes.length,5)
+assert.equal((await worker.fetch(req({...event,kind:'calculate',tariff:1}),env)).status,400)
+assert.equal((await worker.fetch(req({...event,kind:'calculate'}),{})).status,503)
+for(const [status,ack,expected] of [[201,'1',true],[201,'0',false],[204,'1',false],[503,'1',false]]){
+ assert.equal(await confirmCalculation('byd-dolphin-mini','trip',async(path,options)=>{
+  assert.equal(path,'/__evphev_count')
+  assert.equal(options.credentials,'omit')
+  assert.equal(options.referrerPolicy,'no-referrer')
+  assert.deepEqual(JSON.parse(options.body),{kind:'calculate',car:'byd-dolphin-mini',mode:'trip'})
+  return new Response(null,{status,headers:{'X-EVPHEV-Recorded':ack}})
+ }),expected)
+}
+assert.equal(await confirmCalculation('','charge',async()=>{throw Error('offline')}),false)
 console.log('OK: sem evento inicial, deduplicação, GPC/DNT, nenhuma credencial, validação estrita e gravação agregada.')

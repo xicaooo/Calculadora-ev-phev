@@ -16,7 +16,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||u
 const errors=[]
 const events=[]
 const mime={html:'text/html',js:'application/javascript',css:'text/css',ttf:'font/ttf',png:'image/png',webp:'image/webp',webmanifest:'application/manifest+json'}
-async function open({privacy,lang='pt',mobile=false}={}){
+async function open({privacy,lang='pt',mobile=false,fail=false}={}){
  const context=await browser.newContext({serviceWorkers:'block',viewport:mobile?{width:390,height:844}:{width:1280,height:900}})
  if(privacy)await context.addInitScript(([key,value])=>Object.defineProperty(Navigator.prototype,key,{get:()=>value}),privacy)
  await context.route('**/*',async route=>{
@@ -26,9 +26,10 @@ async function open({privacy,lang='pt',mobile=false}={}){
    try{
     const body=request.postData()
     events.push(JSON.parse(body))
+    if(fail)return route.fulfill({status:503})
     const r=await worker.fetch(new Request(url,{method:request.method(),headers:await request.allHeaders(),body}),env)
-    assert.equal(r.status,204)
-    return route.fulfill({status:r.status})
+    assert.equal(r.status,JSON.parse(body).kind==='calculate'?201:204)
+    return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers)})
    }catch(e){errors.push(e);return route.abort()}
   }
   if(!url.pathname.startsWith('/calc/'))return route.abort()
@@ -41,9 +42,9 @@ async function open({privacy,lang='pt',mobile=false}={}){
  await page.locator('nav button').first().waitFor()
  return page
 }
-async function completes(page,action){
+async function completes(page,action,status=201){
  const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/__evphev_count')),action()])
- assert.equal(r.status(),204)
+ assert.equal(r.status(),status)
 }
 const pick=(p,mode)=>p.locator('nav button[data-mode='+mode+']').click()
 const input=(p,key)=>p.locator('input[name='+key+']')
@@ -54,7 +55,7 @@ try{
  assert.equal(await p.locator('#calculate').innerText(),'Calcular')
  assert(await p.locator('#result').isHidden())
  assert.equal(events.length,0)
- await completes(p,()=>p.locator('#car').selectOption('byd-dolphin-mini'))
+ await completes(p,()=>p.locator('#car').selectOption('byd-dolphin-mini'),204)
  await pick(p,'trip')
  await input(p,'distanceTraveled').fill('123')
  await input(p,'distanceTraveled').blur()
@@ -70,12 +71,13 @@ try{
  await completes(p,()=>input(p,'distanceTraveled').press('Enter'))
  assert(await p.locator('#result strong').isVisible())
  assert.deepEqual(stored(),[row('selection','charge','byd-dolphin-mini'),row('simulation','trip','byd-dolphin-mini')])
- await calc(p)
- assert.equal(events.length,2)
+ await completes(p,()=>calc(p))
+ assert.equal(events.length,3)
+ assert.equal(stored().find(x=>x.kind==='simulation'&&x.calculator==='trip').total,2)
  await pick(p,'charging')
  await p.getByRole('button',{name:'30 min',exact:true}).click()
  assert(await p.locator('#result').isHidden())
- assert.equal(events.length,2)
+ assert.equal(events.length,3)
  await completes(p,()=>calc(p))
  for(const mode of ['solar','monthly','autonomy','charge']){
   await pick(p,mode)
@@ -91,14 +93,21 @@ try{
   const prior=stored(), count=events.length
   const privatePage=await open({privacy})
   await privatePage.locator('#car').selectOption('geely-ex5')
-  await calc(privatePage)
-  assert(await privatePage.locator('#result strong').isVisible())
-  assert.deepEqual(stored(),prior)
   assert.equal(events.length,count)
+  await completes(privatePage,()=>calc(privatePage))
+  await privatePage.locator('#result strong').waitFor()
+  assert.equal(events.length,count+1)
+  assert.equal(stored().reduce((n,x)=>n+x.total,0),prior.reduce((n,x)=>n+x.total,0)+1)
  }
+ const badNetwork=await open({fail:true})
+ const before=stored()
+ await completes(badNetwork,()=>calc(badNetwork),503)
+ await badNetwork.getByText(/Não foi possível confirmar a simulação/).waitFor()
+ assert(await badNetwork.locator('#result strong').isHidden())
+ assert.deepEqual(stored(),before)
  for(const e of events)assert.deepEqual(Object.keys(e).sort(),['car','kind','mode'])
  assert.deepEqual(errors,[])
- console.log('OK: Chromium (mobile/desktop) → Worker → SQLite; all 6 modes, only valid submit, explicit car, no duplicate, no inputs or privacy-disabled events.')
+ console.log('OK: Chromium (mobile/desktop) → Worker → SQLite; all 6 modes, required confirmation, repeats counted, server error blocks result, privacy signals do not block service operations.')
 } finally{
  await browser.close()
  db.close()

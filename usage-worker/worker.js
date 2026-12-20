@@ -35,17 +35,20 @@ export default {
   if(request.headers.get('Origin')!==origin)return reply(403)
   const site=request.headers.get('Sec-Fetch-Site')
   if(site && site!=='same-origin')return reply(403)
-  if(request.headers.get('Sec-GPC')==='1' || request.headers.get('DNT')==='1')return reply(204)
   if(request.headers.get('Content-Type')?.split(';')[0].trim()!=='application/json')return reply(415)
   const e=await readEvent(request)
   if(!e || typeof e!=='object' || Array.isArray(e) ||
      Object.keys(e).sort().join(',')!=='car,kind,mode' || !modes.has(e.mode) ||
-     !['selection','simulation'].includes(e.kind) ||
-     !(ids.has(e.car)||(e.kind==='simulation'&&e.car==='')))return reply(400)
+     !['selection','simulation','calculate'].includes(e.kind) ||
+     !(ids.has(e.car)||(e.kind!=='selection'&&e.car==='')))return reply(400)
+  // Only a Calculate submission requires an acknowledged service-operation count.
+  // Optional browsing events continue to honor privacy signals.
+  const operation=e.kind==='calculate'
+  if(!operation&&(request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1'))return reply(204)
   const day=new Date().toISOString().slice(0,10)
   try{
-   await env.COUNTS.prepare(bump).bind(day,e.kind,e.mode,e.car,ids.get(e.car)||'').run()
-   return reply(204)
+   await env.COUNTS.prepare(bump).bind(day,operation?'simulation':e.kind,e.mode,e.car,ids.get(e.car)||'').run()
+   return operation?new Response(null,{status:201,headers:{'Cache-Control':'no-store','X-EVPHEV-Recorded':'1'}}):reply(204)
   }catch{return reply(503)}
  }
 }

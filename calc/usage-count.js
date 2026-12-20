@@ -30,3 +30,15 @@ export function setupMeasurement({
   }).catch(()=>{})
  }
 }
+
+// Required service acknowledgment. No cookies, inputs, user IDs or hidden retries.
+export async function confirmCalculation(car,mode,send=(url,options)=>fetch(url,options)){
+ try{
+  const response=await send('/__evphev_count',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({kind:'calculate',car,mode}),credentials:'omit',referrerPolicy:'no-referrer',
+   cache:'no-store',signal:AbortSignal.timeout(10000)
+  })
+  return response.status===201&&response.headers.get('X-EVPHEV-Recorded')==='1'
+ }catch{return false}
+}
