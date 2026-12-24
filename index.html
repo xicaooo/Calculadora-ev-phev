@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="calc/evphev-48.png">
     <link rel="apple-touch-icon" href="calc/evphev-180.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculadora EV PHEV grátis para comparar carro elétrico, híbrido plug-in e gasolina. Simule custo por km, recarga, IPVA, wallbox e economia mensal.">
+    <meta name="description" content="Calculadora EV PHEV grátis para comparar carro elétrico, híbrido plug-in e gasolina. Simule custo por km, recarga, economia mensal e prazo para recuperar a diferença de preço.">
     <meta name="keywords" content="calculadora carro elétrico, calculadora EV PHEV, carro elétrico vale a pena, BYD Dolphin consumo, BYD Song Plus economia, PHEV flex, quanto custa carregar carro elétrico, wallbox apartamento, IPVA carro elétrico, híbrido plug-in consumo, custo por km elétrico">
     <meta name="author" content="Calculadora EV PHEV">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1257,7 +1257,9 @@
             clip-path: circle(45%);
             transform: scale(1.1111);
         }
-    </style>
+    #decision-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin:18px 0;font-size:0.94rem}
+        #decision-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+        </style>
 </head>
 
 <body>
@@ -1297,10 +1299,15 @@
         <div class="hero-content">
             <div class="hero-text">
                 <h1>Calcule se o <span>carro elétrico ou PHEV</span> compensa para você.</h1>
-                <p>Compare carro elétrico, híbrido plug-in e gasolina com seus números: custo por km, recarga, IPVA, wallbox e economia mensal.</p>
+                <p>Compare carro elétrico, híbrido plug-in e gasolina com seus números: custo por km, recarga, economia mensal e prazo para recuperar a diferença de preço.</p>
                 <div class="hero-buttons">
                     <a href="calc/" class="btn btn-primary">Abrir calculadora</a>
                     <a href="#download" class="btn btn-secondary">Baixar grátis</a>
+                </div>
+                <div id="decision-links">
+                    <a href="/pt/comparar/">Comparar carros</a>
+                    <a href="/pt/retorno/">Em quanto tempo se paga?</a>
+                    <a href="/pt/empate/">Ponto de empate do kWh</a>
                 </div>
                 <ul class="hero-metrics">
                     <li>
@@ -1894,7 +1901,7 @@
         });
     </script>
 
-<script type="module" src="landing.js?v=contagens"></script>
+<script type="module" src="landing.js?v=74"></script>
 </body>
 
 </html>

@@ -29,11 +29,17 @@ const solar=data('i18n/solarKeys').SOLAR_TRANSLATIONS
 const settings=data('constants/settings')
 const keys=`appTitle appSubtitle myVehicle tabTrip tabCharge tabCharging tabMonthly tabAutonomy tabSolar screenTitleMonthly screenTitleCharge screenTitleCharging screenTitleTrip screenTitleAutonomy solarRechargeSimulator metricBattery metricConsumption batteryCapacity consumption kwhCost chargingPower initialBatteryLevel desiredBatteryLevel chargingEfficiency chargerFee minuteTariff idleMinuteTariff gasPrice gasConsumption finalBatteryLevel distanceTraveled gasLitersConsumed dailyKmAverage autonomyDistanceLabel autonomyEnergyLabel monthlyKm panelPowerLabel costPerKwpLabel systemEfficiencyLabel chargingTime sunHoursLabel customizeSolarCalculator settings estimatedChargeCost estimatedChargingTime energyBilled additionalRange historySavings totalTripCost costPerKm energyConsumed gasCarEquivalent longTripCalculation monthlySavings monthlyElectricCost monthlyGasCost annualSavings autonomyEstimatedRange autonomyConsumptionResult autonomyConsumptionComparison solarPanelsNeeded systemPower roofArea solarMonthlyEnergy solarMonthlyGeneration estimatedSystemCostLabel solarSimplePayback solarYears solarEstimateNote solarInvalidInputs close calculate tabCalculator shareCardElectric shareCardGasoline tripModeDescription chargeModeDescription chargingModeDescription monthlyModeDescription autonomyModeDescription solarModeDescription tripModeHelpDetail chargeModeHelpDetail chargingModeHelpDetail monthlyModeHelpDetail autonomyModeHelpDetail solarModeHelpDetail`.split(' ')
 keys.push(...Object.keys(messages).filter(k=>!k.startsWith('hybrid')))
+const decision=data('i18n/decisionKeys').DECISION_TRANSLATIONS
+keys.push('tabHistory','historyDelete','historyDeleteMessage','historyNoRecords','chargeFinishNow','targetBattery','compareTitle','compareCar1','compareCar2','compareEstimatedRange','compareMonthlyEstimate','compareCars','compareSubtitle')
+for(const file of ['decisionInsights','resultScenarios','regionPreferences']){
+ const js=compile('utils/'+file,ts.ModuleKind.ES2020).replace("'./regionPreferences'","'./regionPreferences.js'")
+ fs.writeFileSync(path.join(out,file+'.js'),js)
+}
 const locales={}
 for(const lang of 'pt en es fr de it nl no sv ja ko'.split(' ')){
- const dict={...data('i18n/locales/'+lang)[lang],...solar[lang]}
+ const dict={...data('i18n/locales/'+lang)[lang],...solar[lang],...decision[lang]}
  const missing=keys.filter(k=>!dict[k])
  if(missing.length) console.log(lang,missing)
- locales[lang]={...Object.fromEntries(keys.map(k=>[k,dict[k]])),defaults:settings.getDefaultSettings(lang)}
+ locales[lang]={...Object.fromEntries(keys.map(k=>[k,dict[k]])),...decision[lang],defaults:settings.getDefaultSettings(lang)}
 }
 fs.writeFileSync(path.join(out,'locales.js'),'export const locales='+JSON.stringify(locales,null,1)+'\n')

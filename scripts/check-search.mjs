@@ -13,8 +13,8 @@ const urls=sitemapUrls.map(u=>u.pathname)
 const lang=Object.keys(locales)
 const modes={charge:1,charging:1,trip:1,monthly:1,autonomy:1,solar:1}
 const main=read('calc/app-web.js')
-const startup=new vm.Script(main.slice(main.indexOf('const entryParams='),main.indexOf('function updateEntry'))+';result=mode')
-assert.equal(new Set(urls).size,4+lang.length*(cars.length+7))
+const startup=new vm.Script(main.slice(main.indexOf('const entryParams='),main.indexOf('const rival='))+';result=mode')
+assert.equal(new Set(urls).size,4+lang.length*(cars.length+10))
 let tests=0
 for(const path of urls){
  const html=read(path.slice(1)+(path.endsWith('/')?'index.html':''))
@@ -30,11 +30,16 @@ for(const path of urls){
   if(u.origin!=='https://evphev.app'){assert.equal(u.protocol,'https:',u.href);continue}
   assert(urls.includes(u.pathname)||fs.existsSync(u.pathname.slice(1)),u.href)
   if(u.pathname!='/calc/')continue
-  const context={location:u,mode:'charge',values:{kwhCost:3},car:{},cars,modes,URLSearchParams}
+  const context={explicitCar:false,location:u,mode:'charge',values:{kwhCost:3},car:{},cars,modes,URLSearchParams}
   startup.runInNewContext(context)
   assert.equal(u.searchParams.get('lang'),path.split('/')[1])
   assert.equal(context.result,u.searchParams.get('mode')||'charge')
   assert.equal(context.values.kwhCost,3)
+  if(path.endsWith('/comparar/')){
+   const rival=u.searchParams.get('compare')
+   assert(cars.some(c=>c.id===rival)&&rival!==context.car.value)
+   assert.equal(context.result,'monthly')
+  }
   if(path.includes('/cars/')){
    const c=cars.find(c=>path.endsWith('/'+c.id+'/'))
    assert.equal(context.car.value,c.id)

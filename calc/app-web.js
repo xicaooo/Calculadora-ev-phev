@@ -1,3 +1,4 @@
+import {extras,historyPanel} from './extras.js'
 import {L,lang,currency,cash,locale,selectors,unit,factor,examples} from './i18n.js'
 import {calculateSolarProjection} from './solar.js'
 import {cars,messages} from './data.js'
@@ -131,15 +132,47 @@ if(requestedCar){
  car.value=requestedCar.id
  Object.assign(values,{selectedCarId:requestedCar.id,modelChosen:true,batteryCapacity:String(requestedCar.batteryCapacity),consumption:String(requestedCar.consumption)})
 }
+const rival=$('#rival')
+let compareId=entryParams.get('compare')||''
+$('#comparison span').textContent=L.compareCar2
+$('#compare').textContent=L.compareTitle
+$('#compare').onclick=()=>{
+ mode='monthly'
+ if(!compareId||compareId===car.value)compareId=car.value==='byd-dolphin-mini'?'byd-dolphin':'byd-dolphin-mini'
+ render()
+ updateEntry()
+ rival.focus()
+}
+rival.onchange=()=>{
+ compareId=rival.value
+ clearResult()
+ updateEntry()
+ if(compareId)measure('selection',compareId,mode)
+}
+const saveRecord=historyPanel($('#records'),$('#history-toggle'),modes,cars,item=>{
+ if(pending)return
+ mode=item.mode
+ values={...defaults,...item.inputs}
+ explicitCar=values.modelChosen===true
+ car.value=values.selectedCarId
+ compareId=item.compare||''
+ render()
+ updateEntry()
+ $('#calculate').focus()
+})
 function updateEntry(){
- if(!entryParams.has('mode')&&!entryParams.has('car'))return
+ try{sessionStorage.setItem('ev-mode',mode)}catch{}
  const url=new URL(location.href)
  url.searchParams.set('mode',mode)
- if(entryParams.has('car'))url.searchParams.set('car',car.value)
+ if(explicitCar||compareId)url.searchParams.set('car',car.value)
+ else url.searchParams.delete('car')
+ if(mode==='monthly'&&compareId&&compareId!==car.value)url.searchParams.set('compare',compareId)
+ else url.searchParams.delete('compare')
+ url.searchParams.delete('tool')
  history.replaceState(null,'',url)
 }
 car.onchange=()=>{explicitCar=true;changeCar();measure('selection',car.value,mode)}
-$('#reset').onclick=()=>{explicitCar=false;values={...defaults};car.value='byd-dolphin';changeCar()}
+$('#reset').onclick=()=>{compareId='';explicitCar=false;values={...defaults};car.value='byd-dolphin';changeCar()}
 for(const [id,[title,,,path]] of Object.entries(modes)){
  const button=document.createElement('button')
  button.dataset.mode=id
@@ -148,7 +181,6 @@ for(const [id,[title,,,path]] of Object.entries(modes)){
    if(mode===id)return
    mode=id
    updateEntry()
-   try{sessionStorage.setItem("ev-mode",mode)}catch{}
    render()
  }
  $('nav').append(button)
@@ -225,13 +257,20 @@ function readDuration(group,inputs){
 }
 function render(){
  const c=selected()
+ $('#comparison').hidden=mode!=='monthly'
+ if(compareId===c.id||!cars.some(x=>x.id===compareId))compareId=''
+ if(mode==='monthly'){
+  rival.replaceChildren(new Option('— '+L.compareCars+' —',''))
+  for(const x of cars)if(x.id!==c.id)rival.add(new Option(x.brand+' '+x.model,x.id))
+  rival.value=compareId
+ }
  $('#photo').src='cars/'+c.image
  $('#spec').textContent=number(c.batteryCapacity)+' kWh · '+number(c.consumption*factor)+' kWh/100 '+unit
  $('h1').textContent=modes[mode][1]
  for(const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed',b.dataset.mode===mode)
  $('#fields').replaceChildren()
  $('#options').replaceChildren()
- const extra=mode==='solar'?['solarSunHours','solarPanelPower','solarCostPerKwp','solarSystemEfficiency']:['batteryCapacity','consumption','gasPrice','gasConsumption']
+ const extra=mode==='solar'?['solarSunHours','solarPanelPower','solarCostPerKwp','solarSystemEfficiency','gasPrice','gasConsumption']:['batteryCapacity','consumption','gasPrice','gasConsumption']
  if(['charge','charging'].includes(mode)) extra.push('chargingEfficiency','chargerFee','minuteTariff','idleMinuteTariff','idleMinutes')
  const main=modes[mode][2].split(' ')
  for(const key of new Set([...main,...extra])){
@@ -254,6 +293,18 @@ function render(){
    }
    input.oninput()
    label.append(input)
+   if(key==='chargeTargetBattery'){
+    const choices=document.createElement('div')
+    choices.className='shortcuts'
+    for(const target of [80,90,100]){
+     const b=document.createElement('button')
+     b.type='button'
+     b.textContent=target+'%'
+     b.onclick=()=>{input.value=target;input.dispatchEvent(new Event('input',{bubbles:true}))}
+     choices.append(b)
+    }
+    label.append(choices)
+   }
   }
   $(main.includes(key)?'#fields':'#options').append(label)
  }
@@ -367,6 +418,8 @@ function showResult(inputs,r){
   row(L.solarSimplePayback,r.paybackYears>0?number(r.paybackYears)+' '+L.solarYears:'—')
   add('p',L.solarEstimateNote,'check')
  }
+ extras(result,mode,inputs,r,selected(),cars.find(c=>c.id===compareId))
+ saveRecord(result,mode,inputs,mode==='monthly'?compareId:'',$('#live span').textContent+' · '+$('#live b').textContent)
 }
 let pending=false
 function showMessage(message){
@@ -385,7 +438,7 @@ form.onsubmit=async e=>{
  if(errorKey||!r){showMessage(L[errorKey]||L.invalidInputs);return}
  pending=true
  const button=$('#calculate')
- const controls=[...document.querySelectorAll('.layout form input,.layout form button,nav button,#reset,#car,#preferences select')].filter(el=>!el.disabled)
+ const controls=[...document.querySelectorAll('.layout form input,.layout form button,nav button,#reset,#car,#compare,#rival,#history-toggle,#records button,#preferences select')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  button.textContent=connectionCopy[2]
  form.setAttribute('aria-busy','true')

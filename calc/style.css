@@ -111,3 +111,17 @@ label,.row,h1,strong,header a,summary,#live{overflow-wrap:anywhere}
 
 #connection-note{margin:8px 0 0;color:var(--muted);font-size:13px}
 #calculate:disabled{opacity:.7;cursor:wait}
+
+.tools{margin:0 0 14px}
+.tools button{min-height:44px;max-width:100%}
+#records{padding:12px 0;max-height:45vh;overflow:auto}
+#records button:first-child{text-align:left;color:var(--text);overflow-wrap:anywhere}
+#records select,#rival{font:17px DM;color:var(--text);padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:11px;width:100%}
+#comparison{margin-bottom:14px}
+#fields:has([name=chargeTargetBattery]){align-items:start}
+#result h2{font-size:19px;margin:24px 0 12px}
+#result p{font-size:15px;line-height:1.5}
+#result .grid{margin-bottom:14px}
+.periods{margin-bottom:14px}
+.periods button[aria-pressed=true]{border-color:var(--green);font-weight:bold}
+.save-record{margin-top:22px;border:1px solid var(--green);color:var(--green);width:100%}

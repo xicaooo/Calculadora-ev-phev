@@ -192,7 +192,7 @@ export const cars = [
     "id": "dacia-spring",
     "brand": "Dacia",
     "model": "Spring",
-    "batteryCapacity": 48,
+    "batteryCapacity": 26.8,
     "consumption": 15.6,
     "vehicleType": "ev",
     "image": "dacia-spring.webp"
@@ -281,7 +281,7 @@ export const cars = [
   {
     "id": "mercedes-benz-cla-50-e",
     "brand": "Mercedes-Benz",
-    "model": "cla 50 e",
+    "model": "CLA 250 e",
     "batteryCapacity": 15.6,
     "consumption": 16.5,
     "vehicleType": "phev",
@@ -290,7 +290,7 @@ export const cars = [
   {
     "id": "mg-mg5s",
     "brand": "MG",
-    "model": "Mg5s",
+    "model": "MG5s",
     "batteryCapacity": 61.1,
     "consumption": 17.5,
     "vehicleType": "ev",
@@ -344,7 +344,7 @@ export const cars = [
   {
     "id": "peugeot-e-08",
     "brand": "Peugeot",
-    "model": "E-08",
+    "model": "E-208",
     "batteryCapacity": 50,
     "consumption": 15.3,
     "vehicleType": "ev",
@@ -434,7 +434,7 @@ export const cars = [
   {
     "id": "toyota-chr",
     "brand": "Toyota",
-    "model": "Chr",
+    "model": "C-HR",
     "batteryCapacity": 13.6,
     "consumption": 15,
     "vehicleType": "phev",
@@ -443,7 +443,7 @@ export const cars = [
   {
     "id": "vw-id3",
     "brand": "Volkswagen",
-    "model": "iD3",
+    "model": "ID.3",
     "batteryCapacity": 58,
     "consumption": 15.5,
     "vehicleType": "ev",
@@ -452,7 +452,7 @@ export const cars = [
   {
     "id": "vw-id4",
     "brand": "Volkswagen",
-    "model": "ID4",
+    "model": "ID.4",
     "batteryCapacity": 77,
     "consumption": 16.5,
     "vehicleType": "ev",
@@ -461,7 +461,7 @@ export const cars = [
   {
     "id": "vw-id5",
     "brand": "Volkswagen",
-    "model": "I.D5",
+    "model": "ID.5",
     "batteryCapacity": 77,
     "consumption": 16.5,
     "vehicleType": "ev",
@@ -696,13 +696,13 @@ export const cars = [
 export const messages = {
   "invalidInputs": "Valores inválidos. Verifique os campos preenchidos.",
   "distanceMustBeGreater": "A distância percorrida deve ser maior que zero.",
+  "batteryLevelMustBeValid": "O nível da bateria deve estar entre 0% e 100%.",
   "initialBatteryMustBeGreater": "O nível inicial da bateria deve ser maior que o nível final.",
+  "batteryAlreadyFull": "A bateria já está totalmente carregada.",
   "desiredBatteryMustBeGreater": "O nível desejado da bateria deve ser maior que o nível inicial.",
   "chargingPowerMustBeGreater": "A potência do carregamento deve ser maior que zero.",
   "chargingTimeCannotBeNegative": "O tempo de carregamento não pode ser negativo.",
   "chargingTimeMustBeGreater": "O tempo de carregamento deve ser maior que zero.",
-  "batteryLevelMustBeValid": "O nível da bateria deve estar entre 0% e 100%.",
-  "batteryAlreadyFull": "A bateria já está totalmente carregada.",
   "dailyKmMustBeGreater": "A média de quilômetros por dia deve ser maior que zero.",
   "autonomyDistanceMustBeGreater": "A distância percorrida deve ser maior que zero.",
   "autonomyEnergyMustBeGreater": "A energia consumida deve ser maior que zero.",

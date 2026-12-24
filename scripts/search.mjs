@@ -65,10 +65,24 @@ ${langs(route)}
   write(path.slice(1)+'index.html',html)
  }
  const button=(params,label)=>'<div class="cta">'+link(app+params,label)+'</div>'
- page('',headline,L.appSubtitle,'<p>'+esc(L.appSubtitle)+'</p>'+button('',L.tabCalculator)+cards+featured+catalog)
+ const tools=['comparar','retorno','empate']
+ const decisions='<div class="grid">'+[L.compareTitle,L.paybackTitle,L.breakEvenTitle].map((title,i)=>link(root+tools[i]+'/',title)).join('')+'</div>'
+ page('',headline,L.appSubtitle,'<p>'+esc(L.appSubtitle)+'</p>'+button('',L.tabCalculator)+cards+decisions+featured+catalog)
  const sample=list.find(c=>c.id==='byd-dolphin')
  const table=rows=>'<dl>'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'
  const assumptions=()=>'<p class="note">'+esc(note)+'</p>'
+ const rival=list.find(c=>c.id==='byd-dolphin-mini')
+ const monthly=Number(L.defaults.dailyKmAverage)*30
+ const electricity=c=>monthly*c.consumption*price/100
+ const fuel=monthly*L.defaults.gasPrice/L.defaults.gasConsumption
+ const saving=fuel-electricity(sample)
+ const gap=Math.round(fuel*24)
+ const limit=100*L.defaults.gasPrice/L.defaults.gasConsumption/sample.consumption
+ const example=table([[L.distanceTraveled,n(monthly)+' km · '+L.periodMonth],[L.kwhCost,money(price)+'/kWh'],[L.gasPrice,money(+L.defaults.gasPrice)+'/L'],[L.gasConsumption,n(+L.defaults.gasConsumption)+' km/L']])
+ const scenario=(route,title,desc,rows,params)=>page(route+'/',title,desc,'<p>'+esc(desc)+'</p>'+button('&mode=monthly&car='+sample.id+params,cta+' · '+L.tabMonthly)+'<h2>'+esc(L.periodMonth)+'</h2>'+table(rows)+example+assumptions()+decisions+cards)
+ scenario('comparar',L.compareTitle+' · EV / PHEV',L.compareSubtitle+' · '+name(sample)+' × '+name(rival),[sample,rival].map(c=>[name(c),n(c.consumption)+' kWh/100 km · '+money(electricity(c))]).concat([[L.shareCardGasoline,money(fuel)],[L.historySavings,money(Math.abs(electricity(sample)-electricity(rival)))]]),'&compare='+rival.id)
+ scenario('empate',L.breakEvenTitle+' · '+L.appTitle,L.breakEvenMaxPrice+' '+money(limit)+'/kWh · '+name(sample),[[name(sample),n(sample.consumption)+' kWh/100 km'],[L.breakEvenTitle,money(+L.defaults.gasPrice)+' × 100 ÷ '+n(+L.defaults.gasConsumption)+' ÷ '+n(sample.consumption)+' ≈ '+money(limit)+'/kWh']],'')
+ scenario('retorno',L.paybackTitle+' · '+L.appTitle,saving>0?L.paybackResult.replace('{{monthly}}',money(saving)).replace('{{years}}',n(gap/saving/12)).replace('{{months}}',Math.ceil(gap/saving)):L.paybackNotViable,[[name(sample),money(electricity(sample))],[L.shareCardGasoline,money(fuel)],[L.paybackPriceDiffLabel,money(gap)],[L.monthlySavings,money(saving)]],'&tool=payback')
  for(const c of list){
   const b=c.batteryCapacity,v=c.consumption,e=b*.6/eff
   const image='/calc/cars/'+c.image

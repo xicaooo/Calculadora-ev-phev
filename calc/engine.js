@@ -56,6 +56,13 @@ const calculateTrip = ({ inputs, selectedCar, }) => {
     if (distanceTraveled <= 0) {
         return { errorKey: 'distanceMustBeGreater' };
     }
+    if (initialBattery > 100 || initialBattery < 0 || finalBattery > 100 || finalBattery < 0) {
+        return { errorKey: 'batteryLevelMustBeValid' };
+    }
+    if (batteryCapacity <= 0 || consumption <= 0 || gasConsumption <= 0 || gasPrice <= 0 ||
+        kwhCost < 0 || chargerFee < 0 || gasLitersConsumed < 0) {
+        return { errorKey: 'invalidInputs' };
+    }
     if (initialBattery <= finalBattery) {
         return { errorKey: 'initialBatteryMustBeGreater' };
     }
@@ -88,7 +95,9 @@ const calculateTrip = ({ inputs, selectedCar, }) => {
     const gasCostForSameDistance = (distanceTraveled / gasConsumption) * gasPrice;
     const gasRangeForSameCost = (totalTripCost / gasPrice) * gasConsumption;
     const savingsWithEV = gasCostForSameDistance - totalTripCost;
-    const breakEvenKwhPrice = (gasPrice / gasConsumption) * (consumption / 100);
+    const breakEvenKwhPrice = energyNeeded > 0
+        ? Math.max(0, (gasCostForSameDistance - gasolineCost - chargerFee) / energyNeeded)
+        : 0;
     const tripSavingsPercentage = gasCostForSameDistance > 0
         ? (savingsWithEV / gasCostForSameDistance) * 100
         : 0;
@@ -136,17 +145,29 @@ const calculateCharge = ({ inputs, selectedCar, }) => {
         return { errorKey: 'invalidInputs' };
     }
     const { batteryCapacity, consumption, kwhCost, chargingPower, chargerFee, initialBattery, targetBattery, gasPrice, gasConsumption, rawEfficiency, } = parsedInputs;
+    if (initialBattery < 0 || initialBattery > 100 || targetBattery < 0 || targetBattery > 100) {
+        return { errorKey: 'batteryLevelMustBeValid' };
+    }
+    if (initialBattery === 100) {
+        return { errorKey: 'batteryAlreadyFull' };
+    }
     if (initialBattery >= targetBattery) {
         return { errorKey: 'desiredBatteryMustBeGreater' };
+    }
+    if (chargingPower <= 0) {
+        return { errorKey: 'chargingPowerMustBeGreater' };
+    }
+    if (batteryCapacity <= 0 || consumption <= 0 || kwhCost < 0 || chargerFee < 0) {
+        return { errorKey: 'invalidInputs' };
     }
     const efficiencyFactor = getEfficiencyFactor(rawEfficiency);
     const percentageToCharge = targetBattery - initialBattery;
     const chargeEnergyAdded = (percentageToCharge / 100) * batteryCapacity;
     const chargeEnergyBilled = chargeEnergyAdded / efficiencyFactor;
-    const effectivePowerToBattery = chargingPower * efficiencyFactor;
-    const chargingTimeHoursRaw = effectivePowerToBattery > 0 ? chargeEnergyAdded / effectivePowerToBattery : 0;
-    const chargingTimeHours = Math.floor(chargingTimeHoursRaw);
-    const chargingTimeMinutes = Math.round((chargingTimeHoursRaw - chargingTimeHours) * 60);
+    // Round once so the displayed duration and minute-based fees always agree.
+    const sessionMinutes = Math.round((chargeEnergyBilled / chargingPower) * 60);
+    const chargingTimeHours = Math.floor(sessionMinutes / 60);
+    const chargingTimeMinutes = sessionMinutes % 60;
     // Time-based charging profiles tariffs
     const rawMinuteTariff = inputs.minuteTariff ? (parseNumericInput(inputs.minuteTariff) ?? 0) : 0;
     const rawIdleMinuteTariff = inputs.idleMinuteTariff ? (parseNumericInput(inputs.idleMinuteTariff) ?? 0) : 0;
@@ -154,7 +175,6 @@ const calculateCharge = ({ inputs, selectedCar, }) => {
     const minuteTariff = rawMinuteTariff > 0 ? rawMinuteTariff : 0;
     const idleMinuteTariff = rawIdleMinuteTariff > 0 ? rawIdleMinuteTariff : 0;
     const idleMinutes = rawIdleMinutes > 0 ? rawIdleMinutes : 0;
-    const sessionMinutes = chargingTimeHours * 60 + chargingTimeMinutes;
     const costPerTime = minuteTariff * sessionMinutes;
     const costIdle = idleMinuteTariff * idleMinutes;
     const chargeCost = chargeEnergyBilled * kwhCost + chargerFee + costPerTime + costIdle;
@@ -225,6 +245,9 @@ const calculateCharging = ({ inputs, selectedCar, }) => {
         return { errorKey: 'batteryAlreadyFull' };
     }
     const efficiencyFactor = getEfficiencyFactor(rawEfficiency);
+    if (batteryCapacity <= 0 || consumption <= 0 || kwhCost < 0 || chargerFee < 0) {
+        return { errorKey: 'invalidInputs' };
+    }
     const totalTimeHours = chargingTimeHours + chargingTimeMinutes / 60;
     const requestedEnergyFromGrid = chargingPower * totalTimeHours;
     const remainingBatteryCapacity = batteryCapacity * ((100 - initialBattery) / 100);
@@ -292,6 +315,9 @@ const calculateMonthly = ({ inputs, selectedCar, }) => {
     if (dailyKmAverage <= 0) {
         return { errorKey: 'dailyKmMustBeGreater' };
     }
+    if (gasConsumption <= 0 || gasPrice <= 0 || consumption <= 0 || kwhCost < 0) {
+        return { errorKey: 'invalidInputs' };
+    }
     const monthlyKm = dailyKmAverage * 30;
     const annualKm = dailyKmAverage * 365;
     const monthlyEnergyConsumed = (monthlyKm / 100) * consumption;
@@ -352,6 +378,9 @@ const calculateAutonomy = ({ inputs, selectedCar, }) => {
     }
     if (energyConsumed <= 0) {
         return { errorKey: 'autonomyEnergyMustBeGreater' };
+    }
+    if (batteryCapacity <= 0 || consumption <= 0) {
+        return { errorKey: 'invalidInputs' };
     }
     const autonomyConsumption = (energyConsumed / distance) * 100;
     const autonomyEstimatedRange = autonomyConsumption > 0 ? (batteryCapacity / autonomyConsumption) * 100 : 0;

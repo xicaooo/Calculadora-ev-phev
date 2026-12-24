@@ -3,7 +3,7 @@
  * Suporta personalização das premissas solares via configurações do usuário.
  */
 export function calculateSolarProjection(params) {
-    const { monthlyKm, evKwhPer100Km = 16.5, electricityTariffPerKwh, gasolinePricePerLiter = 5.80, combustionKmLiter = 10.0, overrideMonthlyElectricCost, overrideMonthlyGasCost, overrideMonthlyEnergyKwh, sunHoursPerDay = 4.5, panelPowerW = 600, costPerKwp = 3200, systemEfficiencyPercent = 75, } = params;
+    const { monthlyKm, evKwhPer100Km = 16.5, electricityTariffPerKwh, gasolinePricePerLiter = 5.80, combustionKmLiter = 10.0, overrideMonthlyElectricCost, overrideMonthlyGasCost, overrideMonthlyEnergyKwh, chargingEfficiencyPercent, sunHoursPerDay = 4.5, panelPowerW = 600, costPerKwp = 3200, systemEfficiencyPercent = 75, } = params;
     const validKm = Math.max(0, isNaN(monthlyKm) ? 0 : monthlyKm);
     const validEvKwh100 = Math.max(0.1, isNaN(evKwhPer100Km) ? 16.5 : evKwhPer100Km);
     const validTariff = Math.max(0, isNaN(electricityTariffPerKwh) ? 0 : electricityTariffPerKwh);
@@ -13,8 +13,12 @@ export function calculateSolarProjection(params) {
     const validPanelPowerW = Math.max(50, isNaN(panelPowerW) || panelPowerW <= 0 ? 600 : panelPowerW);
     const validCostPerKwp = Math.max(0, isNaN(costPerKwp) || costPerKwp < 0 ? 3200 : costPerKwp);
     const validEfficiency = Math.min(1.0, Math.max(0.1, (isNaN(systemEfficiencyPercent) || systemEfficiencyPercent <= 0 ? 75 : systemEfficiencyPercent) / 100));
-    // 1. Consumo de Energia Mensal do VE (kWh/mês)
-    const monthlyEvEnergyKwh = overrideMonthlyEnergyKwh ?? ((validKm / 100) * validEvKwh100);
+    // 1. Consumo de Energia Mensal do VE (kWh/mês), considerando perdas de recarga quando informadas
+    const rawChargingEfficiency = chargingEfficiencyPercent !== undefined && Number.isFinite(chargingEfficiencyPercent) && chargingEfficiencyPercent > 0
+        ? Math.min(100, Math.max(1, chargingEfficiencyPercent)) / 100
+        : 1;
+    const baseEvEnergyKwh = ((validKm / 100) * validEvKwh100) / rawChargingEfficiency;
+    const monthlyEvEnergyKwh = overrideMonthlyEnergyKwh ?? baseEvEnergyKwh;
     // 2. Dimensionamento Fotovoltaico (kWp)
     // Geração mensal de 1 kWp = 1 kWp * validSunHours * 30 dias * validEfficiency
     const generationPerKwpMonth = 1 * validSunHours * 30 * validEfficiency;
@@ -34,6 +38,7 @@ export function calculateSolarProjection(params) {
     // 6. Custo de Instalação Fotovoltaica turnkey e Payback
     // O custo real do kit é baseado na potência instalada discreta dos painéis recomendados
     const actualInstalledKwp = panelCount * panelWattageKwp;
+    const monthlyGenerationKwh = Math.round(actualInstalledKwp * generationPerKwpMonth * 10) / 10;
     const estimatedSystemCost = (actualInstalledKwp > 0 ? actualInstalledKwp : systemKwp) * validCostPerKwp;
     let paybackYears = 0;
     if (estimatedSystemCost > 0 && monthlySavingsVsGrid > 0) {
@@ -45,6 +50,7 @@ export function calculateSolarProjection(params) {
         panelCount,
         roofAreaM2,
         monthlyEvEnergyKwh: Math.round(monthlyEvEnergyKwh * 10) / 10,
+        monthlyGenerationKwh,
         monthlyCostGasoline,
         monthlyCostGrid,
         monthlyCostSolar,

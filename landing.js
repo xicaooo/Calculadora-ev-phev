@@ -114,3 +114,8 @@ function localize(){
  text('.footer-bottom p','© 2026 '+L.appTitle)
 }
 if(lang!=='pt')localize()
+
+all('#decision-links a').forEach((link,i)=>{
+ link.href='/'+lang+'/'+['comparar','retorno','empate'][i]+'/'
+ if(lang!=='pt')link.textContent=[L.compareTitle,L.paybackTitle,L.breakEvenTitle][i]
+})

@@ -1,4 +1,4 @@
-const version="b6b3a15510fc5b81", assets=[
+const version="21b5cc946272e3a8", assets=[
   "./",
   "app-web.js",
   "cars/audi-a3-tfsie.webp",
@@ -77,6 +77,7 @@ const version="b6b3a15510fc5b81", assets=[
   "cars/vw-tiguan-ehybrid.webp",
   "cars/xpeng-G6.webp",
   "data.js",
+  "decisionInsights.js",
   "dm-sans-license.txt",
   "dm.ttf",
   "engine.js",
@@ -84,6 +85,7 @@ const version="b6b3a15510fc5b81", assets=[
   "evphev-192.png",
   "evphev-48.png",
   "evphev-512.png",
+  "extras.js",
   "i18n.js",
   "icon-180.png",
   "icon-192.png",
@@ -97,6 +99,8 @@ const version="b6b3a15510fc5b81", assets=[
   "outfit-license.txt",
   "outfit.ttf",
   "qr.svg",
+  "regionPreferences.js",
+  "resultScenarios.js",
   "solar.js",
   "sponsor.js",
   "style.css",
