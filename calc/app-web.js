@@ -1,8 +1,8 @@
-import {extras,historyPanel} from './extras.js'
-import {L,lang,currency,cash,locale,selectors,unit,factor,examples} from './i18n.js'
-import {calculateSolarProjection} from './solar.js'
-import {cars,messages} from './data.js'
-import {calculateResults} from './engine.js'
+import {extras} from './extras.js?v=74b'
+import {L,lang,currency,cash,locale,selectors,unit,factor,examples} from './i18n.js?v=74b'
+import {calculateSolarProjection} from './solar.js?v=74b'
+import {cars,messages} from './data.js?v=74b'
+import {calculateResults} from './engine.js?v=74b'
 import {sponsor,adsense,loadAd} from './sponsor.js'
 import {setupMeasurement,confirmCalculation} from './usage-count.js'
 
@@ -135,7 +135,7 @@ if(requestedCar){
 const rival=$('#rival')
 let compareId=entryParams.get('compare')||''
 $('#comparison span').textContent=L.compareCar2
-$('#compare').textContent=L.compareTitle
+if(L.compareTitle)$('#compare').textContent=L.compareTitle
 $('#compare').onclick=()=>{
  mode='monthly'
  if(!compareId||compareId===car.value)compareId=car.value==='byd-dolphin-mini'?'byd-dolphin':'byd-dolphin-mini'
@@ -149,17 +149,6 @@ rival.onchange=()=>{
  updateEntry()
  if(compareId)measure('selection',compareId,mode)
 }
-const saveRecord=historyPanel($('#records'),$('#history-toggle'),modes,cars,item=>{
- if(pending)return
- mode=item.mode
- values={...defaults,...item.inputs}
- explicitCar=values.modelChosen===true
- car.value=values.selectedCarId
- compareId=item.compare||''
- render()
- updateEntry()
- $('#calculate').focus()
-})
 function updateEntry(){
  try{sessionStorage.setItem('ev-mode',mode)}catch{}
  const url=new URL(location.href)
@@ -419,7 +408,6 @@ function showResult(inputs,r){
   add('p',L.solarEstimateNote,'check')
  }
  extras(result,mode,inputs,r,selected(),cars.find(c=>c.id===compareId))
- saveRecord(result,mode,inputs,mode==='monthly'?compareId:'',$('#live span').textContent+' · '+$('#live b').textContent)
 }
 let pending=false
 function showMessage(message){
@@ -438,7 +426,7 @@ form.onsubmit=async e=>{
  if(errorKey||!r){showMessage(L[errorKey]||L.invalidInputs);return}
  pending=true
  const button=$('#calculate')
- const controls=[...document.querySelectorAll('.layout form input,.layout form button,nav button,#reset,#car,#compare,#rival,#history-toggle,#records button,#preferences select')].filter(el=>!el.disabled)
+ const controls=[...document.querySelectorAll('.layout form input,.layout form button,nav button,#reset,#car,#compare,#rival,#preferences select')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  button.textContent=connectionCopy[2]
  form.setAttribute('aria-busy','true')

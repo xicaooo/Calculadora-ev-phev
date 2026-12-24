@@ -1,4 +1,4 @@
-import {locales} from './locales.js'
+import {locales} from './locales.js?v=74b'
 const labels='language currency install web privacy terms reset offline unavailable estimate ads hours minutes idle extra month year features free theme computer qr ios android desktop distance daily'.split(' ')
 const webCopy={
 pt:'Português|Moeda|Instalar|Abrir app web|Privacidade|Termos de uso|Restaurar exemplos|Calculadoras disponíveis offline|Modo offline indisponível|Valores estimados. Ajuste os dados ao seu veículo e à sua tarifa.|Publicidade|Horas|Minutos|Tempo ocioso após a recarga|Gasto extra|mês|ano|Funcionalidades|Gratuito|Claro e escuro|Computador|Leia o QR Code com a câmera para abrir a calculadora no celular.|No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.|No Chrome, toque em ⋮ → Adicionar à tela inicial → Instalar.|Use a opção de instalação do Chrome ou Edge. No Safari, escolha Arquivo → Adicionar ao Dock.|Distância|Distância diária',

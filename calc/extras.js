@@ -1,4 +1,4 @@
-import {L,locale,currency,cash,unit,factor} from './i18n.js'
+import {L,locale,currency,cash,unit,factor} from './i18n.js?v=74b'
 import {calculateBreakEvenInsight,calculatePurchasePayback} from './decisionInsights.js'
 import {projectCosts,splitTrip,usableRange} from './resultScenarios.js'
 import {calculateResults} from './engine.js'
@@ -123,54 +123,3 @@ export function extras(result,mode,v,r,car,other){
  }
 }
 
-const key='ev-history-v1-'+currency
-export function historyPanel(panel,toggle,modes,cars,restore){
- toggle.textContent=L.tabHistory
- const records=()=>{
-  try{
-   const list=JSON.parse(localStorage.getItem(key))
-   return Array.isArray(list)?list.filter(x=>x&&Object.hasOwn(modes,x.mode)&&cars.some(c=>c.id===x.inputs?.selectedCarId)&&Number.isFinite(x.date)).slice(0,30):[]
-  }catch{return []}
- }
- const write=list=>{
-  try{localStorage.setItem(key,JSON.stringify(list));return true}catch{alert(L.error);return false}
- }
- function draw(filter=''){
-  panel.replaceChildren()
-  const list=records()
-  const select=element(panel,'select')
-  select.setAttribute('aria-label',L.tabHistory)
-  select.add(new Option(L.historyAllFilter,''))
-  for(const [id,[label]] of Object.entries(modes))select.add(new Option(label,id))
-  select.value=filter
-  select.onchange=()=>draw(select.value)
-  const visible=list.filter(x=>!filter||x.mode===filter)
-  if(!visible.length)element(panel,'p',filter?L.historyEmptyFilter:L.historyNoRecords)
-  for(const item of visible){
-   const row=element(panel,'div','','row')
-   const car=cars.find(c=>c.id===item.inputs.selectedCarId)
-   action(row,[modes[item.mode][0],name(car),new Date(item.date).toLocaleString(locale),item.summary].join(' · '),()=>{
-    restore(item)
-    panel.hidden=true
-    toggle.setAttribute('aria-expanded','false')
-   })
-   action(row,L.historyDelete,()=>{
-    if(confirm(L.historyDeleteMessage)&&write(records().filter(x=>x.id!==item.id)))draw(filter)
-   })
-  }
- }
- toggle.onclick=()=>{
-  panel.hidden=!panel.hidden
-  toggle.setAttribute('aria-expanded',String(!panel.hidden))
-  if(!panel.hidden)draw()
- }
- return (result,mode,inputs,compare,summary)=>{
-  const b=action(result,L.saveToHistory,()=>{
-   if(!write([{id:crypto.randomUUID(),mode,inputs,compare,summary,date:Date.now()},...records()].slice(0,30)))return
-   b.disabled=true
-   b.textContent=L.savedToHistory
-   if(!panel.hidden)draw()
-  })
-  b.className='save-record'
- }
-}

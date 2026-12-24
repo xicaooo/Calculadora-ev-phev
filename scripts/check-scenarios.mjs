@@ -22,3 +22,9 @@ for(const [status,ack,expected] of [[201,'1',true],[201,null,false],[500,'1',fal
  assert.equal(ok,expected)
 }
 console.log('Scenarios and confirmation OK')
+import {readFileSync} from 'node:fs'
+import {locales} from '../calc/locales.js'
+const html=readFileSync(new URL('../calc/index.html',import.meta.url),'utf8')
+assert(!html.includes('history-toggle'))
+assert.match(html,/<button id="compare"[^>]*>Comparar carros<\/button>/)
+for(const [lang,dict] of Object.entries(locales))assert(dict.compareTitle?.trim(),lang)
